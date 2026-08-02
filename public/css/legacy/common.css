@@ -44,11 +44,13 @@
 }
 html {
   height: 100%;
+  background-color: #ffffff;
 }
 body {
   -webkit-text-size-adjust: 100%;
   position: relative;
   min-height: 100%;
+  background-color: #ffffff;
 }
 body.image {
   background: url("/images/radio-image.jpg") no-repeat center top;
