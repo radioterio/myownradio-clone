@@ -1,0 +1,24 @@
+# Build artifacts / deps (reinstalled and rebuilt inside the image)
+node_modules
+.next
+tsconfig.tsbuildinfo
+
+# VCS / tooling
+.git
+.gitignore
+.claude
+
+# Secrets — never bake into the image (env is passed at runtime)
+.env
+.env.*
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Not needed at build/runtime
+docs
+scripts
+*.md
+*.log
+.DS_Store

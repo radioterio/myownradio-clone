@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle for Docker/prod (.next/standalone/server.js).
+  output: "standalone",
   // Legacy mixes trailing-slash canonicals (/streams/ vs /signup) — middleware
   // canonicalizes with an explicit table instead of a global rule.
   skipTrailingSlashRedirect: true,
