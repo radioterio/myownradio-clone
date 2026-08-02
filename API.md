@@ -333,6 +333,20 @@ form validation.
 | GET | `/api/v3/tracks/channel` | ✔ | `stream_id`\*, `offset`, `limit` — tracks of a channel |
 | GET | `/api/v3/tracks/library` | ✔ | `offset`, `limit` — user's whole track library |
 
+## Endpoints: /radio-manager (Rust backend)
+
+A separate Rust service behind the same origin, used by the profile track
+tables and the playlist "now" indicator. Same `{code, message, data}` envelope,
+but note: **booleans are real booleans** (`can_be_shared`, `is_new`) and `date`
+is a **string** — unlike the PHP side. Verified live 2026-08.
+
+| Method | Path | Auth | Parameters / Notes |
+|---|---|---|---|
+| GET | `/radio-manager/api/v0/tracks/` | ✔ | `offset`, `filter`, `unused` (bool), `row` (sort column 0-4: TrackId/Title/Artist/Genre/Duration), `order` (0/1). Page size = max = **200**. `data` = array of tracks: tid, filename, artist, title, album, track_number, genre, date, buy, cue, duration (ms), color, can_be_shared, is_new |
+| GET | `/radio-manager/api/v0/streams/{id}/tracks/` | ✔ | `color_id`, `offset`, `filter`. Owned streams only (foreign id → empty non-200). Track + `t_order`, `time_offset`, `unique_id` |
+| GET | `/radio-manager/api/pub/v0/streams/{sid}/current-track` | – | Current playlist entry + `position`; **404/409 when the stream is not playing** |
+| GET | `/radio-manager/api/v0/tracks/{tid}/download` | ✔ | Binary download of the original file (legacy opens it via window.open) |
+
 ## Content & Streaming Endpoints (non-JSON)
 
 These are registered explicitly in `Framework\Router` (SubRouter) and are used by

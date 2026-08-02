@@ -150,11 +150,10 @@ Legacy server route `profile/**` → `DoDashboard` (any deep link serves the SPA
 
 ## Production Quirks (must-know while cloning)
 
-1. **`/new` is shadowed in production by a separate Next.js deployment**:
-   `GET /new/` → 308 → `/new` → a Next.js app (assets under `/new/_next/`,
-   currently renders "Unauthorized"). The legacy "New stations" page only works
-   via client-side navigation. Implication: the production reverse proxy routes
-   `/new` to the new app — likely the deployment slot for this clone.
+1. **`/new` is shadowed in production by an unrelated Next.js deployment**
+   (another project, on hold — ignore it for cloning purposes). Only practical
+   consequence: a full page load of `/new` doesn't reach the legacy "New
+   stations" page; it works via client-side navigation.
 2. **API paths are case-sensitive** (`schedule/timeLine`), errors return
    **HTTP 200 + `code: 0`**, `HEAD` → 501 — see `API.md`.
 3. **Popular can be legitimately empty** (needs playback stats) — the empty state
