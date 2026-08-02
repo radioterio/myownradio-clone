@@ -14,6 +14,7 @@ import { DialogHost } from "@/lib/dialog/dialog";
 import { ToastHost } from "@/lib/toast/toast";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.LEGACY_BASE_URL ?? "https://radioter.io"),
   title: "Radioterio - Your own web radio station",
   icons: { icon: "/images/logos/site-icon-32.png" },
   openGraph: { images: ["/images/logos/mor-logo-big.png"] },
@@ -24,6 +25,12 @@ export const viewport: Viewport = {
   width: 1024,
   initialScale: 1,
 };
+
+// Every route renders live, session-dependent data proxied from the legacy
+// backend (no-store). Force dynamic so the build never attempts static
+// prerender (which would make network calls to radioter.io and could cache
+// error content when legacyFetch swallows Next's dynamic-usage signal).
+export const dynamic = "force-dynamic";
 
 export default async function RootLayout({
   children,

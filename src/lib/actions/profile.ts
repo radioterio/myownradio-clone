@@ -60,3 +60,16 @@ export async function removeAvatar(): Promise<ActionResult> {
     ? { ok: true, data: null, message: result.message }
     : { ok: false, message: result.message };
 }
+
+/** POST /api/v2/self/promoCode — data = the new plan name on success. */
+export async function submitPromoCode(code: string): Promise<ActionResult<string | null>> {
+  const result = await legacyFetch({
+    method: "POST",
+    path: "/api/v2/self/promoCode",
+    form: { code },
+    dataSchema: zStr.nullable(),
+  });
+  return result.ok
+    ? { ok: true, data: result.data, message: result.message }
+    : { ok: false, message: result.message };
+}
