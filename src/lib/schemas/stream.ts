@@ -22,7 +22,7 @@ export const StreamDetailSchema = ChannelSchema.extend({
   tracks_duration: zNum.optional(),
   cover_url: zStr.optional(),
   key: zStr.optional(),
-  hashtags_array: z.array(zStr).optional(),
+  hashtags_array: z.array(zStr).nullable().optional(),
   url: zStr.optional(),
   owner: StreamOwnerSchema.optional(),
 }).passthrough();
