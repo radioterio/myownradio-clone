@@ -50,7 +50,7 @@ export function RecoverBeginForm() {
         <div className="form-wrap">
           <form name="recovery" onSubmit={submit} noValidate>
             <h1>
-              <i className="icon-https"></i>
+              <i className="icon-https"></i>{" "}
               <span className="translate">PASSWORD RECOVERY</span>
             </h1>
             <div className="hint top">
@@ -132,7 +132,7 @@ export function RecoverCompleteForm({ code }: { code: string }) {
         <div className="form-wrap">
           <form name="recovery" onSubmit={submit}>
             <h1>
-              <i className="icon-https"></i>
+              <i className="icon-https"></i>{" "}
               CHANGE PASSWORD
             </h1>
             <div className="hint top">

@@ -51,7 +51,7 @@ export function LoginForm() {
         <div className="form-wrap">
           <form name="login" onSubmit={submit} noValidate>
             <h1>
-              <i className="icon-https"></i>
+              <i className="icon-https"></i>{" "}
               LOGIN
             </h1>
             <FormStatus html={status} />

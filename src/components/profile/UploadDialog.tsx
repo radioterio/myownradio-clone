@@ -107,7 +107,7 @@ export function UploadDialog({
               onClick={browse}
               {...morTooltip("Click here to select audio files from your computer")}
             >
-              <i className="icon-cloud-upload"></i>
+              <i className="icon-cloud-upload"></i>{" "}
               Select files from PC...
             </div>
             {queue.length > 0 ? (

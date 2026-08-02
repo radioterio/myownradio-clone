@@ -56,7 +56,7 @@ export function SignUpBeginForm() {
         <div className="form-wrap">
           <form name="signup_form" onSubmit={submit} noValidate>
             <h1>
-              <i className="icon-https"></i>
+              <i className="icon-https"></i>{" "}
               SIGN UP
             </h1>
             <div className="hint top">

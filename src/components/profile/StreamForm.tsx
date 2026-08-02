@@ -160,7 +160,7 @@ export function StreamForm({
       </div>
       <form className="float" name="stream_form" onSubmit={submit} noValidate>
         <h1>
-          <i className="icon-mode-edit"></i>
+          <i className="icon-mode-edit"></i>{" "}
           {mode === "create" ? "CREATE NEW RADIO STATION" : "EDIT STATION INFORMATION"}
         </h1>
         <FormStatus html={error} />

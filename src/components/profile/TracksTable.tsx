@@ -210,7 +210,7 @@ export function TracksTable({
         <b>{account.user?.streams_count}</b>
       </div>
       <h1 className="form-title">
-        <i className="icon-music"></i>
+        <i className="icon-music"></i>{" "}
         MY TRACKS
       </h1>
       <div className="tracks-wrap">
@@ -232,7 +232,7 @@ export function TracksTable({
               onClick={() => onUpload?.(reload)}
               {...morTooltip("Upload new tracks")}
             >
-              <i className="icon-cloud-upload"></i>
+              <i className="icon-cloud-upload"></i>{" "}
               Upload
             </div>
           </div>
@@ -255,7 +255,7 @@ export function TracksTable({
                   onClick={() => addToStream(stream)}
                 >
                   <span className="grey right">{stream.tracks_count}</span>
-                  <i className="icon-wifi-tethering"></i>
+                  <i className="icon-wifi-tethering"></i>{" "}
                   <span className="ellipsis">{stream.name}</span>
                 </li>
               ))}
@@ -278,7 +278,7 @@ export function TracksTable({
           </li>
           <li className="menu-item divider"></li>
           <li className="menu-item" onClick={() => onEdit?.(target, reload)}>
-            <i className="icon-mode-edit"></i>
+            <i className="icon-mode-edit"></i>{" "}
             Edit track information
           </li>
           <li className="menu-item divider"></li>
@@ -287,7 +287,7 @@ export function TracksTable({
           </li>
           <li className="menu-item divider"></li>
           <li onClick={deleteSelected}>
-            <i className="icon-delete"></i>
+            <i className="icon-delete"></i>{" "}
             Delete tracks
           </li>
         </ul>

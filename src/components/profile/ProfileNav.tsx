@@ -29,7 +29,7 @@ export function ProfileNav() {
         <ul className="main-menu">
           <li>
             <Link href="/profile/">
-              <i className="icon-account-child"></i>
+              <i className="icon-account-child"></i>{" "}
               My Profile
             </Link>
             <ul className="sub-menu">
@@ -47,7 +47,7 @@ export function ProfileNav() {
           </li>
           <li>
             <Link href="/profile/tracks">
-              <i className="icon-music"></i>
+              <i className="icon-music"></i>{" "}
               My Tracks
             </Link>
             <ul className="sub-menu">
@@ -67,7 +67,7 @@ export function ProfileNav() {
           </li>
           <li>
             <Link href="/profile/streams">
-              <i className="icon-wifi-tethering"></i>
+              <i className="icon-wifi-tethering"></i>{" "}
               My Radio Stations
             </Link>
             <ul className="sub-menu">

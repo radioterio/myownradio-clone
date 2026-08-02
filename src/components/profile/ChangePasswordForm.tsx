@@ -66,7 +66,7 @@ export function ChangePasswordForm() {
   return (
     <form className="float" name="password_form" onSubmit={submit} noValidate>
       <h1 className="form-title">
-        <i className="icon-https"></i>
+        <i className="icon-https"></i>{" "}
         CHANGE PASSWORD
       </h1>
       <FormStatus html={error} />

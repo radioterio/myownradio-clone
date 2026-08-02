@@ -58,13 +58,13 @@ export function MyStreamsTable() {
         <b>{account.user?.streams_count}</b>
       </div>
       <h1 className="form-title">
-        <i className="icon-wifi-tethering"></i>
+        <i className="icon-wifi-tethering"></i>{" "}
         MY RADIO STATIONS
       </h1>
       <div className="my-streams-wrapper">
         <div className="streams-actions">
           <Link href="/profile/new-stream">
-            <i className="icon-magic"></i>
+            <i className="icon-magic"></i>{" "}
             Create new radio station
           </Link>
         </div>

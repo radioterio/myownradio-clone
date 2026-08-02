@@ -24,12 +24,12 @@ export function CardStats({
     <div className="stats">
       {variant === "standard" ? (
         <span {...morTooltip(streamPlayedTimes(channel.listeners_count ?? 0))}>
-          <i className="icon-hearing"></i>
+          <i className="icon-hearing"></i>{" "}
           <span>{numberFilter(channel.playbacks)}</span>
         </span>
       ) : (
         <span {...morTooltip(usersListening(channel.listeners_count ?? 0))}>
-          <i className="icon-hearing"></i>
+          <i className="icon-hearing"></i>{" "}
           <span>{numberFilter(channel.listeners_count)}</span>
         </span>
       )}

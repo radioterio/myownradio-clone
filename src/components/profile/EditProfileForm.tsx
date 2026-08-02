@@ -76,7 +76,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
       <AvatarChanger />
       <form className="float" name="profile_form" onSubmit={submit} noValidate>
         <h1 className="form-title">
-          <i className="icon-mode-edit"></i>
+          <i className="icon-mode-edit"></i>{" "}
           EDIT PROFILE
         </h1>
         <FormStatus html={error} />

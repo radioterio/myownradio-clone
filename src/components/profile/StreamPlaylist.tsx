@@ -316,11 +316,11 @@ export function StreamPlaylist({
           href={`/profile/edit-stream/${stream.sid}`}
           {...morTooltip("Edit station information")}
         >
-          <i className="icon-mode-edit"></i>
+          <i className="icon-mode-edit"></i>{" "}
           Edit
         </Link>
         <a className="button red" onClick={remove} {...morTooltip("Delete radio channel")}>
-          <i className="icon-delete"></i>
+          <i className="icon-delete"></i>{" "}
           Delete
         </a>
       </div>
@@ -358,16 +358,16 @@ export function StreamPlaylist({
                 onClick={() => player?.playChannel(stream)}
                 {...morTooltip("Listen to this stream")}
               >
-                <i className="icon-play-arrow"></i>
+                <i className="icon-play-arrow"></i>{" "}
                 Listen
               </div>
             ) : null}
             <div className="button" onClick={shuffle} {...morTooltip("Shuffle tracks")}>
-              <i className="icon-shuffle"></i>
+              <i className="icon-shuffle"></i>{" "}
               Shuffle
             </div>
             <div className="button" onClick={openUpload} {...morTooltip("Upload new tracks")}>
-              <i className="icon-cloud-upload"></i>
+              <i className="icon-cloud-upload"></i>{" "}
               Upload
             </div>
           </div>

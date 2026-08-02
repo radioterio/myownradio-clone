@@ -18,7 +18,7 @@ export function StaticConfirmation({
       <div id="page-contents">
         <div className="form-wrap">
           <h1>
-            <i className="icon-done"></i>
+            <i className="icon-done"></i>{" "}
             {title}
           </h1>
           <div className="hint top" dangerouslySetInnerHTML={{ __html: hintHtml }} />

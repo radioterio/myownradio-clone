@@ -73,7 +73,7 @@ export function StreamInfoHeader({
             </div>
             <div className="name">{channel.name.toUpperCase()}</div>
             <div className="owner">
-              <i className="icon-user right-padded"></i>
+              <i className="icon-user right-padded"></i>{" "}
               {owner ? (
                 // userProfileName filter: name || login
                 <Link href={userProfileLink(owner)}>{owner.name || owner.login || ""}</Link>
@@ -81,7 +81,7 @@ export function StreamInfoHeader({
             </div>
             <div className="stats">
               <span {...morTooltip(streamPlayedTimes(channel.listeners_count ?? 0))}>
-                <i className="icon-hearing"></i>
+                <i className="icon-hearing"></i>{" "}
                 <span>{numberFilter(channel.playbacks)}</span>
               </span>
               <span

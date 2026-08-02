@@ -107,7 +107,7 @@ export function MetadataDialog({
   return (
     <div className="metadata-editor">
       <h1 className="form-title">
-        <i className="icon-mode-edit"></i>
+        <i className="icon-mode-edit"></i>{" "}
         EDIT INFORMATION
       </h1>
       <div className="subinfo">

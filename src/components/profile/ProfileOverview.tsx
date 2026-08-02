@@ -24,7 +24,7 @@ export function ProfileOverview({ countries }: { countries: CountryRow[] }) {
   return (
     <>
       <h1>
-        <i className="icon-account-child"></i>
+        <i className="icon-account-child"></i>{" "}
         PROFILE OVERVIEW
       </h1>
       <div className="profile-info">
