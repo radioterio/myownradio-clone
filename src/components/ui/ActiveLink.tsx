@@ -23,7 +23,11 @@ export function ActiveLink({
   const pathname = usePathname();
   const active = new RegExp(activeTab).test(pathname);
   const classes = [className, active ? "active" : null].filter(Boolean).join(" ");
-  const extra = tooltip ? { "mor-tooltip": tooltip } : {};
+  // Render the legacy `active-tab` attribute: the vendored CSS highlights the
+  // active link via `[active-tab].active { color: #a4d35a }`, so the class alone
+  // is not enough — the attribute must be present too.
+  const extra: Record<string, string> = { "active-tab": activeTab };
+  if (tooltip) extra["mor-tooltip"] = tooltip;
 
   return (
     <Link href={href} className={classes || undefined} {...extra}>
