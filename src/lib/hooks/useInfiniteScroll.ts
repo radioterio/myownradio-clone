@@ -15,13 +15,20 @@ export function useInfiniteScroll(
   useEffect(() => {
     if (disabled) return;
 
+    // Fire onLoad at most once per enabled period. onLoad flips the caller's
+    // busy/disabled true, which tears this effect down; when the load finishes
+    // and re-enables, the effect re-runs and `fired` resets — so chain-loading
+    // still works, but a burst of scroll/resize events can't trigger multiple
+    // overlapping loads for the same offset (duplicate-page append).
+    let fired = false;
     const check = () => {
       const el = ref.current;
-      if (!el) return;
+      if (!el || fired) return;
       const rect = el.getBoundingClientRect();
       const windowHeight = window.innerHeight;
       const elementBottom = rect.bottom;
       if (elementBottom - windowHeight <= windowHeight) {
+        fired = true;
         onLoad();
       }
     };

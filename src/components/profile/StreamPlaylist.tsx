@@ -66,11 +66,19 @@ export function StreamPlaylist({
   const selection = useMultiSelect(tbodyRef, tracks);
   const menu = useContextMenu();
 
+  const loadingRef = useRef(false);
   const stateRef = useRef({ tracks, filter });
   stateRef.current = { tracks, filter };
 
   const load = useCallback(
     (clear: boolean) => {
+      // Prevent overlapping loads. An append (clear=false) must never start
+      // while a load is already in flight: it would recompute the same offset
+      // and append a duplicate page. This is the mount race where
+      // useInfiniteScroll fires load(false) before the initial load(true)
+      // has committed its results (offset still 0 -> page 0 fetched twice).
+      if (loadingRef.current && !clear) return;
+      loadingRef.current = true;
       const { tracks: current, filter: f } = stateRef.current;
       setBusy(true);
       if (clear) setTracksPending(true);
@@ -86,6 +94,9 @@ export function StreamPlaylist({
         .catch(() => {
           setTracksPending(false);
           setBusy(false);
+        })
+        .finally(() => {
+          loadingRef.current = false;
         });
     },
     [streamId],
