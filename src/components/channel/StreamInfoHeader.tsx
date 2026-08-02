@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import { channelArtwork, numberFilter, userProfileLink } from "@/lib/format/filters";
-import { pls, trs } from "@/lib/i18n";
+import { streamBookmarkedTimes, streamPlayedTimes } from "@/lib/text";
 import { morTooltip } from "@/components/ui/attrs";
 import { useAccount } from "@/components/shell/AccountProvider";
 import { BookmarkHeart } from "@/components/ui/BookmarkHeart";
@@ -53,7 +53,7 @@ export function StreamInfoHeader({
                       <Link href={`/profile/edit-stream/${channel.sid}`}>
                         <i
                           className="icon-mode-edit"
-                          {...morTooltip(trs("FR_EDIT_CHANNEL_INFO"))}
+                          {...morTooltip("Edit station information")}
                         ></i>
                       </Link>
                     </li>
@@ -61,7 +61,7 @@ export function StreamInfoHeader({
                       <Link href={`/profile/streams/${channel.sid}`}>
                         <i
                           className="icon-toc"
-                          {...morTooltip(trs("FR_EDIT_CHANNEL_TRACKLIST"))}
+                          {...morTooltip("Edit station tracklist")}
                         ></i>
                       </Link>
                     </li>
@@ -80,12 +80,12 @@ export function StreamInfoHeader({
               ) : null}
             </div>
             <div className="stats">
-              <span {...morTooltip(pls("FR_STREAM_PLAYED_TIMES", channel.listeners_count ?? 0))}>
+              <span {...morTooltip(streamPlayedTimes(channel.listeners_count ?? 0))}>
                 <i className="icon-hearing"></i>
                 <span>{numberFilter(channel.playbacks)}</span>
               </span>
               <span
-                {...morTooltip(pls("FR_STREAM_BOOKMARKED_TIMES", channel.bookmarks_count ?? 0))}
+                {...morTooltip(streamBookmarkedTimes(channel.bookmarks_count ?? 0))}
               >
                 <BookmarkHeart channel={channel} onPatch={onPatch} />
                 <span>{numberFilter(channel.bookmarks_count)}</span>

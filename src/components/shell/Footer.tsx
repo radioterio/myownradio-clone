@@ -1,6 +1,5 @@
 // Port of views/footer.html (mounted inside the legacy <footer> element).
 import Link from "next/link";
-import { T } from "@/lib/i18n/T";
 
 export function Footer() {
   return (
@@ -10,15 +9,15 @@ export function Footer() {
           <ul className="footer-content-list">
             <li>
               <Link href="/">
-                <T k="FR_HOME" />
+                Home
               </Link>{" "}
               |{" "}
               <Link href="/streams/">
-                <T k="FR_BROWSE_CHANNELS" />
+                Browse channels
               </Link>{" "}
               |{" "}
               <a href="mailto:support@radioter.io">
-                <T k="FR_REPORT_QUESTION" />
+                Report problem or ask question
               </a>{" "}
               | <a>Radioterio (ex. myownradio.biz) &copy; 2014-2023</a>
             </li>

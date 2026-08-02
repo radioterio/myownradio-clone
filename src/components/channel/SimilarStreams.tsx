@@ -6,7 +6,6 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { channelArtwork, channelLink } from "@/lib/format/filters";
-import { T } from "@/lib/i18n/T";
 import { useNowPlayingPoll } from "@/lib/hooks/useNowPlayingPoll";
 import type { Channel } from "@/lib/schemas/channel";
 import type { StreamDetail } from "@/lib/schemas/stream";
@@ -29,7 +28,7 @@ export function SimilarStreams({
   return (
     <div className="similar-streams-wrapper">
       <div className="title">
-        <T k="FR_SIMILAR_CHANNELS" filter="uppercase" />
+        SIMILAR RADIO STATIONS
       </div>
       <ul className="similar-streams" ref={listRef}>
         {items.map((stream) => (

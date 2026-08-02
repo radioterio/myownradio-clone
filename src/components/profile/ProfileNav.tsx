@@ -5,7 +5,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { T } from "@/lib/i18n/T";
 import { useAccount } from "@/components/shell/AccountProvider";
 
 function NavLi({
@@ -31,17 +30,17 @@ export function ProfileNav() {
           <li>
             <Link href="/profile/">
               <i className="icon-account-child"></i>
-              <T k="FR_PROFILE_MY" />
+              My Profile
             </Link>
             <ul className="sub-menu">
               <NavLi activeTab="^\/profile\/edit">
                 <Link href="/profile/edit">
-                  <T k="FR_PROFILE_EDIT" />
+                  Edit profile
                 </Link>
               </NavLi>
               <NavLi activeTab="^\/profile\/password">
                 <Link href="/profile/password">
-                  <T k="FR_PROFILE_PASSWORD_CHANGE" />
+                  Change password
                 </Link>
               </NavLi>
             </ul>
@@ -49,19 +48,19 @@ export function ProfileNav() {
           <li>
             <Link href="/profile/tracks">
               <i className="icon-music"></i>
-              <T k="FR_PROFILE_MY_TRACKS" />
+              My Tracks
             </Link>
             <ul className="sub-menu">
               <NavLi activeTab="^\/profile\/tracks\/$">
                 <Link href="/profile/tracks/">
                   <span className="grey right">{user?.tracks_count}</span>
-                  <T k="FR_PROFILE_ALL_TRACKS" />
+                  All tracks
                 </Link>
               </NavLi>
               <NavLi activeTab="^\/profile\/tracks\/unused">
                 <Link href="/profile/tracks/unused">
                   <span className="grey right">{user?.unused_count}</span>
-                  <T k="FR_PROFILE_UNUSED_TRACKS" />
+                  Unused tracks
                 </Link>
               </NavLi>
             </ul>
@@ -69,12 +68,12 @@ export function ProfileNav() {
           <li>
             <Link href="/profile/streams">
               <i className="icon-wifi-tethering"></i>
-              <T k="FR_PROFILE_MY_CHANNELS" />
+              My Radio Stations
             </Link>
             <ul className="sub-menu">
               <NavLi activeTab="^\/profile\/new-stream$">
                 <Link href="/profile/new-stream">
-                  <T k="FR_PROFILE_NEW_CHANNEL" />
+                  Create new...
                 </Link>
               </NavLi>
               {account.streams.map((stream) => (

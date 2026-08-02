@@ -24,8 +24,12 @@ import { useContextMenu } from "@/lib/hooks/useContextMenu";
 import { useInfiniteScroll } from "@/lib/hooks/useInfiniteScroll";
 import { useMultiSelect } from "@/lib/hooks/useMultiSelect";
 import { useSortableRows } from "@/lib/hooks/useSortableRows";
-import { pls, trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
+import {
+  deleteFromAccountConfirm,
+  deleteFromStreamConfirm,
+  htmlEscape,
+  moveTracksConfirm,
+} from "@/lib/text";
 import { preview } from "@/lib/preview";
 import { usePlayerOptional } from "@/lib/player/context";
 import type { RmCurrentTrack, RmStreamTrack } from "@/lib/schemas/track";
@@ -164,7 +168,9 @@ export function StreamPlaylist({
         toast.message(r.message);
         return;
       }
-      toast.message(trs("FR_TRACKS_ADDED_TO_STATION", { count: target.length, name: dest.name }));
+      toast.message(
+        `<b>${target.length}</b> track(s) successfully added to radio station <b>${htmlEscape(dest.name)}</b>`,
+      );
       if (dest.sid === streamId) load(true);
       refresh();
     });
@@ -172,7 +178,7 @@ export function StreamPlaylist({
 
   const moveToStream = (dest: { sid: number; name: string }) => {
     dialog.question(
-      pls("FR_MOVE_TRACKS_CONFIRM", target.length, { tracks: target, stream: dest }),
+      moveTracksConfirm(target, dest.name),
       () => {
         const tids = target.map((t) => t.tid).join(",");
         const uids = target.map((t) => t.unique_id).join(",");
@@ -186,7 +192,9 @@ export function StreamPlaylist({
               toast.message(removed.message);
               return;
             }
-            toast.message(trs("FR_TRACKS_MOVED_TO_STATION", { count: target.length, name: dest.name }));
+            toast.message(
+              `<b>${target.length}</b> track(s) successfully moved to radio station <b>${htmlEscape(dest.name)}</b>`,
+            );
             const gone = new Set(target.map((t) => t.unique_id));
             setTracks((prev) => prev.filter((t) => !gone.has(t.unique_id)));
             selection.clear();
@@ -218,7 +226,7 @@ export function StreamPlaylist({
   const removeFromStream = () => {
     preview.stop();
     dialog.question(
-      pls("FR_DELETE_FROM_STREAM_CONFIRM", target.length, { tracks: target, stream }, 2),
+      deleteFromStreamConfirm(target, stream.name),
       () => {
         const uids = target.map((t) => t.unique_id).join(",");
         void removeTracksFromStream(streamId, uids).then((r) => {
@@ -226,7 +234,9 @@ export function StreamPlaylist({
             toast.message(r.message);
             return;
           }
-          toast.message(trs("FR_TRACKS_REMOVED_FROM_STATION", { count: target.length, name: stream.name }));
+          toast.message(
+            `<b>${target.length}</b> track(s) successfully removed from <b>${htmlEscape(stream.name)}</b>`,
+          );
           const gone = new Set(target.map((t) => t.unique_id));
           setTracks((prev) => prev.filter((t) => !gone.has(t.unique_id)));
           selection.clear();
@@ -238,14 +248,14 @@ export function StreamPlaylist({
 
   const deleteCompletely = () => {
     preview.stop();
-    dialog.question(pls("FR_DELETE_FROM_ACCOUNT_CONFIRM", target.length, { tracks: target }), () => {
+    dialog.question(deleteFromAccountConfirm(target), () => {
       const tids = target.map((t) => t.tid).join(",");
       void deleteTracks(tids).then((r) => {
         if (!r.ok) {
           toast.message(r.message);
           return;
         }
-        toast.message(trs("FR_TRACKS_REMOVED_FROM_LIBRARY", { count: target.length }));
+        toast.message(`<b>${target.length}</b> track(s) successfully removed from your library`);
         const gone = new Set(target.map((t) => t.tid));
         setTracks((prev) => prev.filter((t) => !gone.has(t.tid)));
         selection.clear();
@@ -272,13 +282,15 @@ export function StreamPlaylist({
   };
 
   const remove = () => {
-    dialog.question(trs("FR_CONFIRM_STREAM_DELETE", [stream.name]), () => {
+    dialog.question(
+      `Are you sure want to delete your radio station<br><b>${htmlEscape(stream.name)}</b>?`,
+      () => {
       void deleteStream(streamId).then((r) => {
         if (!r.ok) {
           toast.message(r.message);
           return;
         }
-        toast.tr("FR_STREAM_DELETED_SUCCESSFULLY", stream);
+        toast.message(`Radio station <b>${htmlEscape(stream.name)}</b> successfully deleted`);
         account.refreshSelf();
         router.push("/profile/streams/");
       });
@@ -291,14 +303,14 @@ export function StreamPlaylist({
         <Link
           className="button"
           href={`/profile/edit-stream/${stream.sid}`}
-          {...morTooltip(trs("FR_EDIT_CHANNEL_INFO"))}
+          {...morTooltip("Edit station information")}
         >
           <i className="icon-mode-edit"></i>
-          <T k="FR_EDIT" />
+          Edit
         </Link>
         <a className="button red" onClick={remove} {...morTooltip("Delete radio channel")}>
           <i className="icon-delete"></i>
-          <T k="FR_DELETE" />
+          Delete
         </a>
       </div>
       <h1>
@@ -325,7 +337,7 @@ export function StreamPlaylist({
               value={filter}
               onChange={(e) => onFilterChange(e.target.value)}
               autoComplete="off"
-              placeholder={trs("FR_TYPE_ARTIST_OR_TITLE")}
+              placeholder={"Type artist or title"}
             />
           </div>
           <div className="controls select-persistent">
@@ -333,19 +345,19 @@ export function StreamPlaylist({
               <div
                 className="button"
                 onClick={() => player?.playChannel(stream)}
-                {...morTooltip(trs("FR_LISTEN_TO_THIS"))}
+                {...morTooltip("Listen to this stream")}
               >
                 <i className="icon-play-arrow"></i>
-                <T k="FR_LISTEN" />
+                Listen
               </div>
             ) : null}
-            <div className="button" onClick={shuffle} {...morTooltip(trs("FR_SHUFFLE_TRACKS"))}>
+            <div className="button" onClick={shuffle} {...morTooltip("Shuffle tracks")}>
               <i className="icon-shuffle"></i>
-              <T k="FR_SHUFFLE" />
+              Shuffle
             </div>
-            <div className="button" onClick={openUpload} {...morTooltip(trs("FR_UPLOAD_NEW_TRACKS"))}>
+            <div className="button" onClick={openUpload} {...morTooltip("Upload new tracks")}>
               <i className="icon-cloud-upload"></i>
-              <T k="FR_UPLOAD" />
+              Upload
             </div>
           </div>
           <div className="spacer"></div>
@@ -357,16 +369,16 @@ export function StreamPlaylist({
               <td>#</td>
               <td></td>
               <td>
-                <T k="FR_SORT_TITLE" />
+                Title
               </td>
               <td>
-                <T k="FR_SORT_ARTIST" />
+                Artist
               </td>
               <td>
-                <T k="FR_SORT_GENRE" />
+                Genre
               </td>
               <td>
-                <T k="FR_SORT_TIME" />
+                Time
               </td>
             </tr>
           </tbody>
@@ -374,7 +386,7 @@ export function StreamPlaylist({
         <div style={{ height: 4 }}></div>
         {tracksPending ? (
           <div className="loading-placeholder">
-            <T k="FR_LOADING" />
+            Loading...
           </div>
         ) : null}
 
@@ -393,7 +405,7 @@ export function StreamPlaylist({
           </li>
           <li className="menu-item divider"></li>
           <li>
-            <i className="icon-add"></i> <T k="FR_ADD_TO_STREAM" />
+            <i className="icon-add"></i> Add to station playlist
             <span className="expand"></span>
             <ul className="context-menu left-side drop-down">
               {account.streams.map((s) => (
@@ -435,10 +447,10 @@ export function StreamPlaylist({
           </li>
           <li className="menu-item divider"></li>
           <li className="menu-item" onClick={removeFromStream}>
-            <i className="icon-cross"></i> <T k="FR_REMOVE_FROM_STREAM" />
+            <i className="icon-cross"></i> Remove from station playlist
           </li>
           <li className="menu-item" onClick={deleteCompletely}>
-            <i className="icon-delete"></i> <T k="FR_DELETE_TRACKS" />
+            <i className="icon-delete"></i> Delete tracks
           </li>
         </ul>
 
@@ -446,9 +458,9 @@ export function StreamPlaylist({
           <div className="empty-playlist">
             <div className="inner">
               <h1>
-                <T k="FR_EMPTY" filter="uppercase" />
+                EMPTY
               </h1>
-              <T k="FR_EMPTY_HINT" />
+              Add some tracks from your profile or <a>upload</a> more.
             </div>
           </div>
         ) : null}

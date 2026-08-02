@@ -6,7 +6,6 @@
 // plus `body.ngdialog-open` and the `.ngdialog-closing` exit animation.
 
 import { useEffect, useState, type ReactNode } from "react";
-import { T } from "@/lib/i18n/T";
 
 type DialogEntry = {
   id: number;
@@ -50,10 +49,10 @@ export const dialog = {
         <div className="dialog-body" dangerouslySetInnerHTML={{ __html: questionHtml }} />
         <div className="buttons">
           <span className="button" onClick={() => close(id, true)}>
-            <T k="FR_YES" />
+            Yes
           </span>
           <span className="button" onClick={() => close(id, false)}>
-            <T k="FR_NO" />
+            No
           </span>
         </div>
       </div>
@@ -67,7 +66,7 @@ export const dialog = {
         <div className="dialog-body" dangerouslySetInnerHTML={{ __html: infoHtml }} />
         <div className="buttons">
           <span className="button" onClick={() => close(id, false)}>
-            <T k="FR_OK" />
+            OK
           </span>
         </div>
       </div>

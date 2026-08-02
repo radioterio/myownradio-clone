@@ -4,8 +4,6 @@
 // the account context + the reference collection.
 
 import { humanTime, mediumDate } from "@/lib/format/filters";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { useAccount } from "@/components/shell/AccountProvider";
 
 type CountryRow = Record<string, unknown>;
@@ -27,54 +25,54 @@ export function ProfileOverview({ countries }: { countries: CountryRow[] }) {
     <>
       <h1>
         <i className="icon-account-child"></i>
-        <T k="FR_PROFILE_TITLE" filter="uppercase" />
+        PROFILE OVERVIEW
       </h1>
       <div className="profile-info">
         <h2>
-          <T k="FR_PROFILE_USER_INFO" filter="uppercase" />
+          USER INFORMATION
         </h2>
         <table className="basic-info">
           <tbody>
             <tr>
               <td>
-                <T k="FR_USER_NAME" />
+                Your name:
               </td>
               <td>{user.name}</td>
             </tr>
             <tr>
               <td>
-                <T k="FR_USER_LOGIN" />
+                Your login:
               </td>
               <td>{user.login}</td>
             </tr>
             <tr>
               <td>
-                <T k="FR_USER_COUNTRY" />
+                You are from:
               </td>
               <td>{countryName}</td>
             </tr>
             <tr>
               <td>
-                <T k="FR_USER_INFORMATION" />
+                Information:
               </td>
               <td>{user.info}</td>
             </tr>
           </tbody>
         </table>
         <h2>
-          <T k="FR_PROFILE_MEDIA_INFO" filter="uppercase" />
+          MEDIA INFORMATION
         </h2>
         <table className="basic-info">
           <tbody>
             <tr>
               <td>
-                <T k="FR_PROFILE_TOTAL_TRACKS" />
+                Total tracks
               </td>
               <td>{user.tracks_count}</td>
             </tr>
             <tr>
               <td>
-                <T k="FR_PROFILE_TOTAL_CHANNELS" />
+                Total radio stations
               </td>
               <td>
                 {user.streams_count}
@@ -83,46 +81,46 @@ export function ProfileOverview({ countries }: { countries: CountryRow[] }) {
             </tr>
             <tr>
               <td>
-                <T k="FR_PROFILE_TRACKS_DURATION" />
+                Your tracks duration
               </td>
               <td>{humanTime(user.tracks_duration ?? 0)}</td>
             </tr>
           </tbody>
         </table>
         <h2>
-          <T k="FR_PROFILE_ACCOUNT_INFO" filter="uppercase" />
+          ACCOUNT INFORMATION
         </h2>
         <table className="basic-info">
           <tbody>
             <tr>
               <td>
-                <T k="FR_PROFILE_ACCOUNT_PLAN" />
+                Current account plan
               </td>
               <td>
                 {planData?.plan_name}
                 <small style={{ paddingLeft: 4 }}>
                   <a
                     href="/profile/plan"
-                    dangerouslySetInnerHTML={{ __html: trs("FR_CHANGE") }}
+                    dangerouslySetInnerHTML={{ __html: "Change" }}
                   />
                 </small>
               </td>
             </tr>
             <tr>
               <td>
-                <T k="FR_PROFILE_ACCOUNT_EXPIRE" />
+                Expires
               </td>
               <td>
                 {user.plan_expires ? (
                   <span>{mediumDate(user.plan_expires * 1000)}</span>
                 ) : (
-                  <span dangerouslySetInnerHTML={{ __html: trs("FR_NEVER") }} />
+                  <span dangerouslySetInnerHTML={{ __html: "Never" }} />
                 )}
               </td>
             </tr>
             <tr>
               <td>
-                <T k="FR_PROFILE_ACCOUNT_TILE_LEFT" />
+                Time left for tracks
               </td>
               <td>{humanTime((planData?.time_max ?? 0) - (user.tracks_duration ?? 0))}</td>
             </tr>

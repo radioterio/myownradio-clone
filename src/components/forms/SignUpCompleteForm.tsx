@@ -8,8 +8,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signUpComplete } from "@/lib/actions/auth";
 import { checkField } from "@/lib/actions/checks";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { FormStatus, Validation } from "./FormBits";
 
 const LOGIN_CHARS = /^[0-9a-z_-]+$/;
@@ -80,10 +78,10 @@ export function SignUpCompleteForm({
           <form name="signup_form" onSubmit={submit} noValidate>
             <h1>
               <i className="icon-https"></i>
-              <T k="FR_SIGN_UP" filter="uppercase" />
+              SIGN UP
             </h1>
             <div className="hint top">
-              <T k="FR_SIGN_UP_COMPLETE_WELCOME" />
+              To complete registration please fill the following fields:
             </div>
             <FormStatus html={status} />
             <table className="form-table">
@@ -91,7 +89,7 @@ export function SignUpCompleteForm({
                 <tr>
                   <td>
                     <label htmlFor="login">
-                      <T k="FR_LOGIN_DOTS" />
+                      Login:
                     </label>
                   </td>
                   <td>
@@ -108,22 +106,22 @@ export function SignUpCompleteForm({
                     <Validation show={focused === "login" && !!dirty.login}>
                       {loginValue.length === 0 ? (
                         <div>
-                          <T k="FR_LOGIN_MUST_BE_FILLED" />
+                          Login must be filled
                         </div>
                       ) : null}
                       {loginValue.length > 0 && !loginLengthOk ? (
                         <div>
-                          <T k="VALIDATOR_LOGIN_LENGTH" args={[3, 32]} />
+                          Login length must be in range of 3 to 32 chars
                         </div>
                       ) : null}
                       {loginValue.length > 0 && !loginCharsOk ? (
                         <div>
-                          <T k="VALIDATOR_LOGIN_CHARS" />
+                          Login must contain only [a-z, 0-9 or "_"] chars
                         </div>
                       ) : null}
                       {loginOk === false && loginLengthOk && loginCharsOk && !unique ? (
                         <div>
-                          <T k="VALIDATOR_LOGIN_UNAVAILABLE" />
+                          This login is unavailable
                         </div>
                       ) : null}
                     </Validation>
@@ -132,7 +130,7 @@ export function SignUpCompleteForm({
                 <tr>
                   <td>
                     <label htmlFor="name">
-                      <T k="FR_YOUR_NAME_DOTS" />
+                      Your name:
                     </label>
                   </td>
                   <td>
@@ -149,14 +147,14 @@ export function SignUpCompleteForm({
                       onBlur={() => setFocused(null)}
                     />
                     <Validation show={focused === "name" && !!dirty.name && !nameOk}>
-                      <T k="VALIDATOR_USER_NAME_LENGTH" args={[32]} />
+                      User name can not be longer than 32 chars
                     </Validation>
                   </td>
                 </tr>
                 <tr>
                   <td>
                     <label htmlFor="country_id">
-                      <T k="FR_COUNTRY_DOTS" />
+                      Country:
                     </label>
                   </td>
                   <td>
@@ -178,7 +176,7 @@ export function SignUpCompleteForm({
                 <tr>
                   <td>
                     <label htmlFor="password1">
-                      <T k="FR_PASSWORD_DOTS" />
+                      Password:
                     </label>
                   </td>
                   <td>
@@ -197,11 +195,11 @@ export function SignUpCompleteForm({
                     <Validation show={focused === "p1" && !!dirty.p1}>
                       {password.length === 0 ? (
                         <div>
-                          <T k="FR_PASSWORD_MUST_BE_FILLED" />
+                          Password must be filled
                         </div>
                       ) : !passwordOk ? (
                         <div>
-                          <T k="VALIDATOR_PASSWORD_LENGTH" args={[6, 32]} />
+                          Password length must be between 6 and 32 chars
                         </div>
                       ) : null}
                     </Validation>
@@ -210,7 +208,7 @@ export function SignUpCompleteForm({
                 <tr>
                   <td>
                     <label htmlFor="password2">
-                      <T k="FR_PASSWORD_AGAIN_DOTS" />
+                      Password again:
                     </label>
                   </td>
                   <td>
@@ -227,7 +225,7 @@ export function SignUpCompleteForm({
                       onBlur={() => setFocused(null)}
                     />
                     <Validation show={focused === "p2" && !!dirty.p2 && !matchOk}>
-                      <T k="FR_PASSWORD_MISMATCH" />
+                      Entered password must match previous
                     </Validation>
                   </td>
                 </tr>
@@ -237,7 +235,7 @@ export function SignUpCompleteForm({
               className="right"
               disabled={invalid}
               type="submit"
-              value={trs("FR_SIGN_UP")}
+              value={"Sign Up"}
             />
           </form>
         </div>

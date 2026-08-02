@@ -1,6 +1,5 @@
 // Ports of the legacy Angular filters/helpers used across templates.
 
-import { tr, trs } from "@/lib/i18n";
 import type { Channel } from "@/lib/schemas/channel";
 
 type ChannelLike = Pick<Channel, "sid"> & { permalink?: string | null };
@@ -36,22 +35,23 @@ export function nl2br(source: string): string {
   return source.replace(/\n/g, "<br>");
 }
 
-/** humanTime filter (site.js): ms → "N days N hours N minutes" via i18n. */
+/** humanTime filter (site.js): ms → "N days N hours N minutes". */
 export function humanTime(ms: number): string {
   const totalSeconds = Math.trunc(Math.abs(ms / 1000));
   const days = Math.trunc(totalSeconds / 86400);
   const hours = Math.trunc(totalSeconds / 3600) % 24;
   const minutes = Math.trunc(totalSeconds / 60) % 60;
-  const key = ms < 0 ? "FR_HUMAN_TIME_OVERUSED" : "FR_HUMAN_TIME_FORMAT";
-  return trs(key, { days, hours, minutes });
+  const formatted = `${days} days ${hours} hours ${minutes} minutes`;
+  return ms < 0 ? `Overused (${formatted})` : formatted;
 }
 
-/** bytes filter (site.js): 1024-based units from the FR_BYTES_METRICS catalog. */
+const BYTES_UNITS = ["byte(s)", "kB", "MB", "GB", "TB", "PB"];
+
+/** bytes filter (site.js): 1024-based units. */
 export function bytesFilter(bytes: number, precision = 1): string {
   if (isNaN(bytes) || !isFinite(bytes)) return "-";
-  const units = tr("FR_BYTES_METRICS");
   const number = Math.floor(Math.log(bytes) / Math.log(1024));
-  const unit = Array.isArray(units) ? String(units[number] ?? "") : "";
+  const unit = BYTES_UNITS[number] ?? "";
   return `${(bytes / Math.pow(1024, Math.floor(number))).toFixed(precision)} ${unit}`;
 }
 

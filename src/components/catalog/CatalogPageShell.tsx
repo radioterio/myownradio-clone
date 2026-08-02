@@ -6,29 +6,68 @@
 // legacy category-pagination bug (offset sent as category_name) is FIXED here by
 // construction — the load URL always carries the route params.
 
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useState } from "react";
 import { apiFetch } from "@/lib/api/client";
-import { pl, tr } from "@/lib/i18n";
+import { htmlEscape } from "@/lib/text";
 import type { Channel, ChannelsPage } from "@/lib/schemas/channel";
 import { CatalogTabs } from "./CatalogTabs";
 import { ChannelGrid } from "./ChannelGrid";
 
-export type CatalogTitleSpec =
-  | { kind: "translate"; key: string }
-  | { kind: "pluralize"; key: string; argsFrom?: "page" | "category" };
+// Serializable title description (functions can't cross the server→client
+// boundary). The client builds the localized HTML from kind + live count.
+export type CatalogTitle =
+  | { kind: "static"; html: string }
+  | { kind: "search"; query: string }
+  | { kind: "tag"; query: string }
+  | { kind: "user"; name: string }
+  | { kind: "category"; name: string }
+  | { kind: "bookmarks" }
+  | { kind: "you" };
+
+function renderTitle(title: CatalogTitle, count: number): string {
+  const b = (s: unknown) => `<b>${htmlEscape(s)}</b>`;
+  const n = `<b>${count}</b>`;
+  const plural = count === 1;
+  switch (title.kind) {
+    case "static":
+      return title.html;
+    case "search":
+      return plural
+        ? `<b>1</b> radio station found for request ${b(title.query)}`
+        : `${n} radio stations found for request ${b(title.query)}`;
+    case "tag":
+      return plural
+        ? `<b>1</b> radio station found for tag ${b(title.query)}`
+        : `${n} radio stations found for tag ${b(title.query)}`;
+    case "user":
+      return plural
+        ? `${b(title.name)} has <b>1</b> radio station`
+        : `${b(title.name)} has ${n} radio stations`;
+    case "category":
+      return plural
+        ? `<b>1</b> radio station in category ${b(title.name)}`
+        : `${n} radio stations in category ${b(title.name)}`;
+    case "bookmarks":
+      return plural
+        ? `You have <b>1</b> bookmarked radio station`
+        : `You have ${n} bookmarked radio stations`;
+    case "you":
+      return plural ? `You have <b>1</b> radio station` : `You have ${n} radio stations`;
+  }
+}
 
 export function CatalogPageShell({
   initial,
   loadUrl,
-  titleSpec,
-  emptyKey,
+  title,
+  emptyHtml,
   variant = "standard",
 }: {
   initial: ChannelsPage;
   /** Mirror-proxy URL incl. route params; the shell appends offset. */
   loadUrl: string;
-  titleSpec: CatalogTitleSpec;
-  emptyKey: string;
+  title: CatalogTitle;
+  emptyHtml: string;
   variant?: "standard" | "bookmarks";
 }) {
   const [items, setItems] = useState<Channel[]>(initial.channels.items);
@@ -55,42 +94,14 @@ export function CatalogPageShell({
     setItems((prev) => prev.map((c) => (c.sid === sid ? { ...c, ...patch } : c)));
   }, []);
 
-  const title: ReactNode = (() => {
-    if (titleSpec.kind === "translate") {
-      const value = tr(titleSpec.key);
-      return (
-        <span
-          className="translate"
-          dangerouslySetInnerHTML={{ __html: typeof value === "string" ? value : "" }}
-        />
-      );
-    }
-    const args =
-      titleSpec.argsFrom === "category"
-        ? (initial as Record<string, unknown>)["category"]
-        : pageArgs(initial);
-    // Legacy quirk: FR_CHANNELS_BY_CATEGORY_TITLE is a plain string, which makes
-    // $localize.pluralize throw — the category page title renders EMPTY on the
-    // live site. try/catch reproduces that instead of crashing the component.
-    let value: unknown = "";
-    try {
-      value = pl(titleSpec.key, items.length, args);
-    } catch {
-      value = "";
-    }
-    return (
-      <span
-        className="pluralize"
-        dangerouslySetInnerHTML={{ __html: typeof value === "string" ? value : "" }}
-      />
-    );
-  })();
-
   return (
     <div className="fixed-width">
       <div id="page-contents">
         <CatalogTabs />
-        <div className="page-sub-title">{title}</div>
+        <div
+          className="page-sub-title"
+          dangerouslySetInnerHTML={{ __html: renderTitle(title, items.length) }}
+        />
         <ChannelGrid
           items={items}
           variant={variant}
@@ -101,21 +112,9 @@ export function CatalogPageShell({
           onPatch={onPatch}
         />
         {empty ? (
-          <div
-            className="no-streams"
-            dangerouslySetInnerHTML={{
-              __html: typeof tr(emptyKey) === "string" ? (tr(emptyKey) as string) : "",
-            }}
-          />
+          <div className="no-streams" dangerouslySetInnerHTML={{ __html: emptyHtml }} />
         ) : null}
       </div>
     </div>
   );
-}
-
-// Extra context fields the list endpoints put beside `channels` (query/tag/
-// user/name/category) — passed as pluralize args like the legacy `args="data"`.
-function pageArgs(page: ChannelsPage): Record<string, unknown> {
-  const { channels: _channels, ...rest } = page as Record<string, unknown>;
-  return rest;
 }

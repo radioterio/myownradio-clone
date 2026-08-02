@@ -3,10 +3,10 @@ import { StaticConfirmation } from "@/components/forms/StaticConfirmation";
 export default function ResetPasswordCompletedPage() {
   return (
     <StaticConfirmation
-      titleKey="FR_PASSWORD_CHANGED"
-      hintKey="FR_PASSWORD_SUCCESS"
+      title="PASSWORD CHANGED"
+      hintHtml="You're successfully changed your password. Now you can proceed to login with your new credentials."
       linkHref="/login/"
-      linkKey="FR_LOGIN"
+      linkText="Login"
     />
   );
 }

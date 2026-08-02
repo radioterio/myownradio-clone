@@ -4,8 +4,6 @@
 
 import { useState } from "react";
 import { changePassword } from "@/lib/actions/profile";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { FormStatus, Validation } from "@/components/forms/FormBits";
 
 export function ChangePasswordForm() {
@@ -31,22 +29,20 @@ export function ChangePasswordForm() {
         setError(result.message);
         return;
       }
-      setStatus(trs("FR_PASSWORD_CHANGED"));
+      setStatus("Password successfully changed");
     });
   };
 
   const field = (
     id: string,
-    labelKey: string,
+    label: string,
     value: string,
     setValue: (v: string) => void,
     validation: React.ReactNode,
   ) => (
     <tr>
       <td>
-        <label htmlFor={id}>
-          <T k={labelKey} />
-        </label>
+        <label htmlFor={id}>{label}</label>
       </td>
       <td>
         <input
@@ -71,7 +67,7 @@ export function ChangePasswordForm() {
     <form className="float" name="password_form" onSubmit={submit} noValidate>
       <h1 className="form-title">
         <i className="icon-https"></i>
-        <T k="FR_PASSWORD_CHANGE" filter="uppercase" />
+        CHANGE PASSWORD
       </h1>
       <FormStatus html={error} />
       <div className="status info" dangerouslySetInnerHTML={{ __html: status }} />
@@ -79,42 +75,36 @@ export function ChangePasswordForm() {
         <tbody>
           {field(
             "currentPassword",
-            "FR_CURRENT_PASSWORD",
+            "Current password:",
             current,
             setCurrent,
-            <Validation show={current.length === 0}>
-              <T k="FR_PASSWORD_MUST_BE_FILLED" />
-            </Validation>,
+            <Validation show={current.length === 0}>Password must be filled</Validation>,
           )}
           {field(
             "password1",
-            "FR_NEW_PASSWORD",
+            "New password:",
             password1,
             setPassword1,
             <Validation show={!lengthOk}>
-              {password1.length === 0 ? (
-                <T k="FR_PASSWORD_MUST_BE_FILLED" />
-              ) : (
-                <T k="VALIDATOR_PASSWORD_LENGTH" args={[6, 32]} />
-              )}
+              {password1.length === 0
+                ? "Password must be filled"
+                : "Password length must be between 6 and 32 chars"}
             </Validation>,
           )}
           {field(
             "password2",
-            "FR_NEW_PASSWORD_AGAIN",
+            "New password again:",
             password2,
             setPassword2,
-            <Validation show={!matchOk}>
-              <T k="FR_PASSWORD_MISMATCH" />
-            </Validation>,
+            <Validation show={!matchOk}>Entered password must match previous</Validation>,
           )}
         </tbody>
       </table>
-      <input disabled={invalid} type="submit" value={trs("FR_CHANGE")} style={{ float: "right" }} />
+      <input disabled={invalid} type="submit" value={"Change"} style={{ float: "right" }} />
       <a
         href="/recover"
         style={{ float: "left" }}
-        dangerouslySetInnerHTML={{ __html: trs("FR_I_FORGOT_MY_PASSWORD") }}
+        dangerouslySetInnerHTML={{ __html: "I forgot my current password" }}
       />
     </form>
   );

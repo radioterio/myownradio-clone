@@ -5,7 +5,6 @@
 // radio player.
 
 import { useEffect, useState } from "react";
-import { trs } from "@/lib/i18n";
 import { preview } from "@/lib/preview";
 import { usePlayerOptional } from "@/lib/player/context";
 import { morTooltip } from "@/components/ui/attrs";
@@ -21,7 +20,7 @@ export function TrackPreviewButton({ tid }: { tid: number }) {
   return (
     <span
       className="only-first-element"
-      {...morTooltip(trs("FR_PLAYER_CLICK_TO_REVIEW"))}
+      {...morTooltip("Click to preview this track")}
       onMouseDown={(e) => {
         e.preventDefault();
         e.stopPropagation();

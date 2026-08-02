@@ -6,7 +6,7 @@
 // - grid-bookmarks.html: shows `listeners_count` with FR_COUNT_USERS_LISTENING
 
 import { numberFilter } from "@/lib/format/filters";
-import { pls } from "@/lib/i18n";
+import { streamBookmarkedTimes, streamPlayedTimes, usersListening } from "@/lib/text";
 import { morTooltip } from "@/components/ui/attrs";
 import { BookmarkHeart } from "@/components/ui/BookmarkHeart";
 import type { Channel } from "@/lib/schemas/channel";
@@ -23,17 +23,17 @@ export function CardStats({
   return (
     <div className="stats">
       {variant === "standard" ? (
-        <span {...morTooltip(pls("FR_STREAM_PLAYED_TIMES", channel.listeners_count ?? 0))}>
+        <span {...morTooltip(streamPlayedTimes(channel.listeners_count ?? 0))}>
           <i className="icon-hearing"></i>
           <span>{numberFilter(channel.playbacks)}</span>
         </span>
       ) : (
-        <span {...morTooltip(pls("FR_COUNT_USERS_LISTENING", channel.listeners_count ?? 0))}>
+        <span {...morTooltip(usersListening(channel.listeners_count ?? 0))}>
           <i className="icon-hearing"></i>
           <span>{numberFilter(channel.listeners_count)}</span>
         </span>
       )}
-      <span {...morTooltip(pls("FR_STREAM_BOOKMARKED_TIMES", channel.bookmarks_count ?? 0))}>
+      <span {...morTooltip(streamBookmarkedTimes(channel.bookmarks_count ?? 0))}>
         <BookmarkHeart channel={channel} onPatch={onPatch} />
         <span>{numberFilter(channel.bookmarks_count)}</span>
       </span>

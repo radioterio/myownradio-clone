@@ -7,7 +7,6 @@
 
 import { useState } from "react";
 import { editTrack } from "@/lib/actions/track";
-import { T } from "@/lib/i18n/T";
 import { toast } from "@/lib/toast/toast";
 import type { RmTrack } from "@/lib/schemas/track";
 
@@ -88,11 +87,9 @@ export function MetadataDialog({
     });
   };
 
-  const textRow = (labelKey: string, key: keyof Fields) => (
+  const textRow = (label: string, key: keyof Fields) => (
     <tr>
-      <td>
-        <T k={labelKey} />
-      </td>
+      <td>{label}</td>
       <td>
         <input type="checkbox" checked={flags[key]} onChange={() => toggleFlag(key)} />
       </td>
@@ -111,15 +108,15 @@ export function MetadataDialog({
     <div className="metadata-editor">
       <h1 className="form-title">
         <i className="icon-mode-edit"></i>
-        <T k="FR_METADATA_TITLE" filter="uppercase" />
+        EDIT INFORMATION
       </h1>
       <div className="subinfo">
         <span>
-          <T k="FR_FOR" />{" "}
+          for{" "}
         </span>
         {tracks.length > 1 ? (
           <span className="bold">
-            {tracks.length} <T k="FR_FOR_TRACKS" />
+            {tracks.length} tracks
           </span>
         ) : (
           <span className="bold">{tracks[0]?.filename}</span>
@@ -127,16 +124,16 @@ export function MetadataDialog({
       </div>
       <table className="editor">
         <tbody>
-          {textRow("FR_METADATA_TRACK_TITLE", "title")}
-          {textRow("FR_METADATA_TRACK_ARTIST", "artist")}
-          {textRow("FR_METADATA_TRACK_ALBUM", "album")}
-          {textRow("FR_METADATA_TR_NUMBER", "track_number")}
-          {textRow("FR_METADATA_TRACK_GENRE", "genre")}
-          {textRow("FR_METADATA_TRACK_DATE", "date")}
-          {textRow("FR_METADATA_TRACK_BUY", "buy")}
+          {textRow("Title:", "title")}
+          {textRow("Artist:", "artist")}
+          {textRow("Album:", "album")}
+          {textRow("Track Number:", "track_number")}
+          {textRow("Genre:", "genre")}
+          {textRow("Date:", "date")}
+          {textRow("Buy link:", "buy")}
           <tr>
             <td>
-              <T k="FR_METADATA_TRACK_ACCESS" />
+              Access:
             </td>
             <td>
               <input
@@ -160,10 +157,10 @@ export function MetadataDialog({
       </table>
       <div className="controls">
         <div className="button" onClick={save}>
-          <T k="FR_SAVE" />
+          Save
         </div>
         <div className="button" onClick={onClose}>
-          <T k="FR_CLOSE" />
+          Close
         </div>
       </div>
     </div>

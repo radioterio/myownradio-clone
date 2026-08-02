@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getPopularChannels } from "@/lib/api/endpoints/channels";
-import { emptyChannelsPage, SITE_TITLE } from "@/lib/site";
+import { emptyChannelsPage, NO_STREAMS_CREATE_NEW, SITE_TITLE } from "@/lib/site";
 import { CatalogPageShell } from "@/components/catalog/CatalogPageShell";
 
 export const metadata: Metadata = { title: `Popular radio stations on ${SITE_TITLE}` };
@@ -11,8 +11,8 @@ export default async function PopularPage() {
     <CatalogPageShell
       initial={result.ok ? result.data : emptyChannelsPage()}
       loadUrl="/api/v2/channels/popular"
-      titleSpec={{ kind: "translate", key: "FR_CHANNELS_BY_POPULAR_TITLE" }}
-      emptyKey="FR_NO_STREAMS_CREATE_NEW"
+      title={{ kind: "static", html: "What's popular on <b>Radioterio</b>" }}
+      emptyHtml={NO_STREAMS_CREATE_NEW}
     />
   );
 }

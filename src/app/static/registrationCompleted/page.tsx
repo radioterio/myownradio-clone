@@ -3,10 +3,10 @@ import { StaticConfirmation } from "@/components/forms/StaticConfirmation";
 export default function RegistrationCompletedPage() {
   return (
     <StaticConfirmation
-      titleKey="FR_CONGRATULATIONS"
-      hintKey="FR_REG_COMPLETED_TEXT"
+      title="CONGRATULATIONS"
+      hintHtml='You are successfully registered on <a href="/">Radioterio</a>.<br>Now you can proceed to login into service!'
       linkHref="/login/"
-      linkKey="FR_LOGIN"
+      linkText="Login"
     />
   );
 }

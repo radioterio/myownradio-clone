@@ -5,7 +5,7 @@
 // object only (no refetch) and show a toast with the channel name — errors show
 // the API message verbatim.
 
-import { trs } from "@/lib/i18n";
+import { htmlEscape } from "@/lib/text";
 import { toast } from "@/lib/toast/toast";
 import { toggleBookmark } from "@/lib/actions/bookmark";
 import type { Channel } from "@/lib/schemas/channel";
@@ -26,13 +26,13 @@ export function BookmarkHeart({
         return;
       }
       if (bookmarked) {
-        toast.message(trs("FR_BOOKMARK_REMOVE_SUCCESS", [channel.name]));
+        toast.message(`<b>${htmlEscape(channel.name)}</b> successfully removed from your bookmarks`);
         onPatch(channel.sid, {
           bookmarked: false,
           bookmarks_count: (channel.bookmarks_count ?? 1) - 1,
         });
       } else {
-        toast.message(trs("FR_BOOKMARK_ADD_SUCCESS", [channel.name]));
+        toast.message(`<b>${htmlEscape(channel.name)}</b> successfully added to your bookmarks`);
         onPatch(channel.sid, {
           bookmarked: true,
           bookmarks_count: (channel.bookmarks_count ?? 0) + 1,

@@ -14,8 +14,7 @@ import { msToTime } from "@/lib/format/filters";
 import { useContextMenu } from "@/lib/hooks/useContextMenu";
 import { useInfiniteScroll } from "@/lib/hooks/useInfiniteScroll";
 import { useMultiSelect } from "@/lib/hooks/useMultiSelect";
-import { pls, trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
+import { deleteFromAccountConfirm, htmlEscape } from "@/lib/text";
 import { preview } from "@/lib/preview";
 import type { RmTrack } from "@/lib/schemas/track";
 import { toast } from "@/lib/toast/toast";
@@ -26,11 +25,11 @@ import { TrackPreviewButton } from "./TrackPreviewButton";
 type ColorGroup = Record<string, unknown>;
 
 const SORT_TOOLTIPS = [
-  "FR_SORT_BY_DATE",
-  "FR_SORT_BY_TITLE",
-  "FR_SORT_BY_ARTIST",
-  "FR_SORT_BY_GENRE",
-  "FR_SORT_BY_TIME",
+  "Sort by upload date",
+  "Sort by track title",
+  "Sort by artist name",
+  "Sort by track genre",
+  "Sort by track duration",
 ] as const;
 
 export function TracksTable({
@@ -129,7 +128,9 @@ export function TracksTable({
         toast.message(result.message);
         return;
       }
-      toast.message(trs("FR_TRACKS_ADDED_TO_STATION", { count: target.length, name: stream.name }));
+      toast.message(
+        `<b>${target.length}</b> track(s) successfully added to radio station <b>${htmlEscape(stream.name)}</b>`,
+      );
       if (unused) {
         const removed = new Set(target.map((t) => t.tid));
         setTracks((prev) => prev.filter((t) => !removed.has(t.tid)));
@@ -147,7 +148,7 @@ export function TracksTable({
         toast.message(result.message);
         return;
       }
-      toast.message(trs("FR_TRACKS_UPDATED", { count: target.length }));
+      toast.message(`Information for <b>${target.length}</b> track(s) successfully updated`);
       const changed = new Set(target.map((t) => t.tid));
       setTracks((prev) => prev.map((t) => (changed.has(t.tid) ? { ...t, color: colorId } : t)));
     });
@@ -162,14 +163,14 @@ export function TracksTable({
   const deleteSelected = () => {
     preview.stop();
     const count = target.length;
-    dialog.question(pls("FR_DELETE_FROM_ACCOUNT_CONFIRM", count, { tracks: target }), () => {
+    dialog.question(deleteFromAccountConfirm(target), () => {
       const tids = target.map((t) => t.tid).join(",");
       void deleteTracks(tids).then((result) => {
         if (!result.ok) {
           toast.message(result.message);
           return;
         }
-        toast.message(trs("FR_TRACKS_REMOVED_FROM_LIBRARY", { count }));
+        toast.message(`<b>${count}</b> track(s) successfully removed from your library`);
         const removed = new Set(target.map((t) => t.tid));
         setTracks((prev) => prev.filter((t) => !removed.has(t.tid)));
         selection.clear();
@@ -185,7 +186,7 @@ export function TracksTable({
           {sortOrder === 0 ? <i className="icon-chevron-down"></i> : <i className="icon-chevron-up"></i>}
         </span>
       ) : null}{" "}
-      <span onClick={() => changeSorting(row)} {...morTooltip(trs(SORT_TOOLTIPS[row] ?? ""))}>
+      <span onClick={() => changeSorting(row)} {...morTooltip(SORT_TOOLTIPS[row] ?? "")}>
         {label}
       </span>
     </td>
@@ -194,12 +195,12 @@ export function TracksTable({
   return (
     <>
       <div className="stats">
-        <T k="FR_TRACKS" /> <b>{account.user?.tracks_count}</b> | <T k="FR_STATIONS" />{" "}
+        Tracks: <b>{account.user?.tracks_count}</b> | Stations:{" "}
         <b>{account.user?.streams_count}</b>
       </div>
       <h1 className="form-title">
         <i className="icon-music"></i>
-        <T k="FR_PROFILE_MY_TRACKS" filter="uppercase" />
+        MY TRACKS
       </h1>
       <div className="tracks-wrap">
         <div className="dws-wrap">
@@ -211,17 +212,17 @@ export function TracksTable({
               value={filter}
               onChange={(e) => onFilterChange(e.target.value)}
               autoComplete="off"
-              placeholder={trs("FR_TYPE_ARTIST_OR_TITLE")}
+              placeholder={"Type artist or title"}
             />
           </div>
           <div className="controls select-persistent">
             <div
               className="button"
               onClick={() => onUpload?.(reload)}
-              {...morTooltip(trs("FR_UPLOAD_NEW_TRACKS"))}
+              {...morTooltip("Upload new tracks")}
             >
               <i className="icon-cloud-upload"></i>
-              <T k="FR_UPLOAD" />
+              Upload
             </div>
           </div>
           <div className="spacer"></div>
@@ -233,7 +234,7 @@ export function TracksTable({
           style={{ marginLeft: menu.state.marginLeft, marginTop: menu.state.marginTop }}
         >
           <li>
-            <i className="icon-add"></i> <T k="FR_ADD_TO_STREAM" />
+            <i className="icon-add"></i> Add to station playlist
             <span className="expand"></span>
             <ul className="context-menu drop-down right-side">
               {account.streams.map((stream) => (
@@ -250,7 +251,7 @@ export function TracksTable({
             </ul>
           </li>
           <li>
-            <i className="icon-create"></i> <T k="FR_CHANGE_COLOR" />
+            <i className="icon-create"></i> Change color
             <span className="expand"></span>
             <ul className="context-menu drop-down right-side">
               {groups.map((group) => (
@@ -267,7 +268,7 @@ export function TracksTable({
           <li className="menu-item divider"></li>
           <li className="menu-item" onClick={() => onEdit?.(target, reload)}>
             <i className="icon-mode-edit"></i>
-            <T k="FR_EDIT_TRACK_INFO" />
+            Edit track information
           </li>
           <li className="menu-item divider"></li>
           <li onClick={downloadSelected}>
@@ -276,7 +277,7 @@ export function TracksTable({
           <li className="menu-item divider"></li>
           <li onClick={deleteSelected}>
             <i className="icon-delete"></i>
-            <T k="FR_DELETE_TRACKS" />
+            Delete tracks
           </li>
         </ul>
 
@@ -285,24 +286,24 @@ export function TracksTable({
             <tr style={{ backgroundColor: "#ffffff" }}>
               {sortHeader(0, "#")}
               <td></td>
-              {sortHeader(1, <T k="FR_SORT_TITLE" />)}
-              {sortHeader(2, <T k="FR_SORT_ARTIST" />)}
-              {sortHeader(3, <T k="FR_SORT_GENRE" />)}
-              {sortHeader(4, <T k="FR_SORT_TIME" />)}
+              {sortHeader(1, "Title")}
+              {sortHeader(2, "Artist")}
+              {sortHeader(3, "Genre")}
+              {sortHeader(4, "Time")}
             </tr>
           </tbody>
         </table>
         <div style={{ height: 4 }}></div>
         {tracksPending ? (
           <div className="loading-placeholder">
-            <T k="FR_LOADING" />
+            Loading...
           </div>
         ) : null}
         {!tracksPending && tracks.length === 0 ? (
           <div className="empty-playlist">
             <div className="inner">
               <h1>
-                <T k="FR_EMPTY" filter="uppercase" />
+                EMPTY
               </h1>
             </div>
           </div>

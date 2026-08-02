@@ -5,8 +5,6 @@
 
 import { useRef, useState } from "react";
 import { channelKey } from "@/lib/format/filters";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { useOutsideClick } from "@/lib/hooks/useOutsideClick";
 import { usePlayerOptional } from "@/lib/player/context";
 import { FORMATS_LIST } from "@/lib/player/format";
@@ -27,12 +25,12 @@ export function FormatMenu({ channel }: { channel: StreamDetail }) {
       <i
         className={shown ? "icon-settings shown" : "icon-settings"}
         onClick={() => setShown((s) => !s)}
-        {...morTooltip(trs("FR_SETTINGS"))}
+        {...morTooltip("Settings")}
       ></i>
       {shown ? (
         <div className="settings-badge">
           <h3>
-            <T k="FR_PLAYER_AUDIO_FORMAT" />
+            Audio Format
           </h3>
           <h4 className="format">aac+</h4>
           <ul className="formats">
@@ -64,7 +62,7 @@ export function FormatMenu({ channel }: { channel: StreamDetail }) {
           <ul className="formats">
             <li>
               <a target="_self" href={`/content/m3u/${channelKey(channel)}.m3u`}>
-                <T k="FR_PLAYER_OPEN_EXTERNAL" />
+                Open in external player
               </a>
             </li>
           </ul>

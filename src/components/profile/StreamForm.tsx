@@ -9,8 +9,6 @@ import { useRouter } from "next/navigation";
 import { changeCover, createStream, modifyStream, removeCover } from "@/lib/actions/stream";
 import { checkField } from "@/lib/actions/checks";
 import { channelArtwork } from "@/lib/format/filters";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import type { StreamDetail } from "@/lib/schemas/stream";
 import { FormStatus } from "@/components/forms/FormBits";
 import { useAccount } from "@/components/shell/AccountProvider";
@@ -150,7 +148,7 @@ export function StreamForm({
           {showPreview ? <FadeInImg src={showPreview} /> : null}
         </div>
         <div className="button" onClick={() => coverInputRef.current?.click()}>
-          <T k="FR_PROMO_ARTWORK_CHANGE" />
+          Change
         </div>
         <input
           ref={coverInputRef}
@@ -163,7 +161,7 @@ export function StreamForm({
       <form className="float" name="stream_form" onSubmit={submit} noValidate>
         <h1>
           <i className="icon-mode-edit"></i>
-          <T k={mode === "create" ? "FR_CREATE_STATION" : "FR_EDIT_CHANNEL_INFO"} filter="uppercase" />
+          {mode === "create" ? "CREATE NEW RADIO STATION" : "EDIT STATION INFORMATION"}
         </h1>
         <FormStatus html={error} />
         <div className="status info" dangerouslySetInnerHTML={{ __html: status }} />
@@ -172,7 +170,7 @@ export function StreamForm({
             <tr>
               <td>
                 <label htmlFor="name">
-                  <T k="FR_USER_NAME" />
+                  Your name:
                 </label>
               </td>
               <td>
@@ -187,7 +185,7 @@ export function StreamForm({
                 {!nameOk && name.length > 0 ? (
                   <div>
                     <div className="validation">
-                      <T k="VALIDATOR_STREAM_NAME_SHORT" />
+                      Stream name must contain at least 3 chars
                     </div>
                   </div>
                 ) : null}
@@ -195,7 +193,7 @@ export function StreamForm({
             </tr>
             <tr>
               <td>
-                <T k="FR_HASHTAGS" />
+                Hashtags:
               </td>
               <td>
                 {/* Legacy directive hardcodes this placeholder in its template,
@@ -206,7 +204,7 @@ export function StreamForm({
             <tr>
               <td>
                 <label htmlFor="category">
-                  <T k="FR_CATEGORY" />
+                  Category:
                 </label>
               </td>
               <td>
@@ -227,7 +225,7 @@ export function StreamForm({
             <tr>
               <td>
                 <label htmlFor="access">
-                  <T k="FR_ACCESS" />
+                  Access:
                 </label>
               </td>
               <td>
@@ -248,7 +246,7 @@ export function StreamForm({
             <tr>
               <td>
                 <label htmlFor="permalink">
-                  <T k="FR_PERMALINK" />
+                  Permalink:
                 </label>
               </td>
               <td>
@@ -268,12 +266,12 @@ export function StreamForm({
                   <>
                     {!patternOk ? (
                       <div className="validation">
-                        <T k="VALIDATOR_PERMALINK_CHARS" />
+                        Permalink must contain only [a-z, 0-9 or "-"] chars
                       </div>
                     ) : null}
                     {patternOk && !available ? (
                       <div className="validation">
-                        <T k="VALIDATOR_PERMALINK_USED" />
+                        This permalink is not available
                       </div>
                     ) : null}
                   </>
@@ -283,7 +281,7 @@ export function StreamForm({
             <tr>
               <td colSpan={2}>
                 <label htmlFor="info">
-                  <T k="FR_INFORMATION" />
+                  Information:
                 </label>
                 <textarea
                   className="under-label"
@@ -299,7 +297,7 @@ export function StreamForm({
         <input
           disabled={invalid}
           type="submit"
-          value={trs(mode === "create" ? "FR_CREATE" : "FR_UPDATE")}
+          value={mode === "create" ? "Create" : "Update"}
           style={{ float: "right" }}
         />
       </form>

@@ -3,11 +3,10 @@ import { StaticConfirmation } from "@/components/forms/StaticConfirmation";
 export default function ResetLetterSentPage() {
   return (
     <StaticConfirmation
-      titleKey="FR_PASSWORD_RECOVERY"
-      titleUppercase={false}
-      hintKey="FR_PASSWORD_RESET_SENT"
+      title="Password Recovery"
+      hintHtml="We sent to your email address a letter with further steps to reset your password.<br>Please check your mailbox for letter and follow confirmation link in it."
       linkHref="/"
-      linkKey="FR_BACK_HOME"
+      linkText="Back to Home"
     />
   );
 }

@@ -14,8 +14,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api/client";
 import { channelArtwork, channelLink, escapeFilter } from "@/lib/format/filters";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import type { Channel } from "@/lib/schemas/channel";
 import { morTooltip } from "@/components/ui/attrs";
 
@@ -98,13 +96,13 @@ export function SearchBox() {
         <input
           className="transparent"
           type="text"
-          placeholder={trs("FR_SEARCH_PLACEHOLDER")}
+          placeholder={"Search station by name or genre..."}
           name="filter"
           autoComplete="off"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         />
-        <input {...morTooltip(trs("FR_SEARCH"))} type="submit" value="" />
+        <input {...morTooltip("Search")} type="submit" value="" />
       </form>
       {open && (
         <div className="search-hint">
@@ -115,7 +113,7 @@ export function SearchBox() {
               onMouseOver={() => setSelected(0)}
             >
               <a href={`/search/${escapeFilter(filter)}`} onClick={(e) => e.preventDefault()}>
-                <T k="FR_SEARCH_FOR" args={{ filter }} />
+                Search for <b>{filter}</b>
               </a>
             </li>
             {streams.map((stream, i) => (

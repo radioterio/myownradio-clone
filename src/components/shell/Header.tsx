@@ -4,8 +4,6 @@
 // the template renders INSIDE the <header> element).
 
 import Link from "next/link";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { morTooltip } from "@/components/ui/attrs";
 import { ActiveLink } from "@/components/ui/ActiveLink";
 import { useAccount } from "./AccountProvider";
@@ -21,17 +19,17 @@ export function Header() {
           <div id="buttons">
             {!account.authorized ? (
               <span>
-                <Link href="/login" {...morTooltip(trs("FR_LOGIN_TOOLTIP"))}>
-                  <T k="FR_LOGIN" />
+                <Link href="/login" {...morTooltip("Log in to the service")}>
+                  Login
                 </Link>
-                <Link href="/signup" {...morTooltip(trs("FR_SIGN_UP_TOOLTIP"))}>
-                  <T k="FR_SIGN_UP" />
+                <Link href="/signup" {...morTooltip("Create account")}>
+                  Sign Up
                 </Link>
               </span>
             ) : (
               <span>
-                <Link href="/profile/" {...morTooltip(trs("FR_PROFILE_TOOLTIP"))}>
-                  <T k="FR_MY_PROFILE" />
+                <Link href="/profile/" {...morTooltip("Go to your profile")}>
+                  My Profile
                 </Link>
                 <a
                   href="#"
@@ -39,9 +37,9 @@ export function Header() {
                     e.preventDefault();
                     void account.logout();
                   }}
-                  {...morTooltip(trs("FR_LOGOUT_TOOLTIP"))}
+                  {...morTooltip("Logout from account")}
                 >
-                  <T k="FR_LOGOUT" />
+                  Logout
                 </a>
               </span>
             )}
@@ -56,18 +54,18 @@ export function Header() {
             <ActiveLink
               href="/streams/"
               className="border-box"
-              tooltip={trs("FR_BROWSE_POPULAR")}
+              tooltip={"Browse popular radio stations"}
               activeTab="^\/streams\/"
             >
-              <T k="FR_STREAMS" />
+              Stations
             </ActiveLink>
             <ActiveLink
               href="/categories/"
               className="border-box"
-              tooltip={trs("FR_BROWSE_CATEGORIES")}
+              tooltip={"Browse categories"}
               activeTab="^\/categories\/"
             >
-              <T k="FR_CATEGORIES" />
+              Categories
             </ActiveLink>
           </div>
         </div>

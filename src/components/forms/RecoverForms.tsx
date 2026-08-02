@@ -7,8 +7,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { passwordResetBegin, passwordResetComplete } from "@/lib/actions/auth";
 import { checkField } from "@/lib/actions/checks";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { FormStatus, Validation } from "./FormBits";
 
 export function RecoverBeginForm() {
@@ -56,7 +54,7 @@ export function RecoverBeginForm() {
               <span className="translate">PASSWORD RECOVERY</span>
             </h1>
             <div className="hint top">
-              <T k="FR_HOW_TO_RESET_PASSWORD" />
+              Tell us your login or email address, and we’ll send you instructions to reset your password.
             </div>
             <FormStatus html={status} />
             <table className="form-table">
@@ -64,7 +62,7 @@ export function RecoverBeginForm() {
                 <tr>
                   <td>
                     <label htmlFor="login">
-                      <T k="FR_LOGIN_DOTS" />
+                      Login:
                     </label>
                   </td>
                   <td>
@@ -81,11 +79,11 @@ export function RecoverBeginForm() {
                     <Validation show={focused && dirty}>
                       {loginValue.length === 0 ? (
                         <div>
-                          <T k="FR_LOGIN_MUST_BE_FILLED" />
+                          Login must be filled
                         </div>
                       ) : !exists ? (
                         <div>
-                          <T k="CEX_NO_USER_BY_LOGIN" args={{ login: loginValue }} />
+                          User with login &quot;{loginValue}&quot; does not exist
                         </div>
                       ) : null}
                     </Validation>
@@ -135,10 +133,10 @@ export function RecoverCompleteForm({ code }: { code: string }) {
           <form name="recovery" onSubmit={submit}>
             <h1>
               <i className="icon-https"></i>
-              <T k="FR_PASSWORD_CHANGE" filter="uppercase" />
+              CHANGE PASSWORD
             </h1>
             <div className="hint top">
-              <T k="FR_CHANGE_PASSWORD_HINT" />
+              If you forget your existing password here you can change it to another one. Please enter new password for your account.
             </div>
             <FormStatus html={status} />
             <table className="form-table">
@@ -146,7 +144,7 @@ export function RecoverCompleteForm({ code }: { code: string }) {
                 <tr>
                   <td>
                     <label htmlFor="password1">
-                      <T k="FR_PASSWORD_DOTS" />
+                      Password:
                     </label>
                   </td>
                   <td>
@@ -165,11 +163,11 @@ export function RecoverCompleteForm({ code }: { code: string }) {
                     <Validation show={focused === "p1" && dirty.p1}>
                       {password.length === 0 ? (
                         <div>
-                          <T k="FR_PASSWORD_MUST_BE_FILLED" />
+                          Password must be filled
                         </div>
                       ) : !lengthOk ? (
                         <div>
-                          <T k="VALIDATOR_PASSWORD_LENGTH" args={[6, 32]} />
+                          Password length must be between 6 and 32 chars
                         </div>
                       ) : null}
                     </Validation>
@@ -178,7 +176,7 @@ export function RecoverCompleteForm({ code }: { code: string }) {
                 <tr>
                   <td>
                     <label htmlFor="password2">
-                      <T k="FR_PASSWORD_AGAIN_DOTS" />
+                      Password again:
                     </label>
                   </td>
                   <td>
@@ -197,7 +195,7 @@ export function RecoverCompleteForm({ code }: { code: string }) {
                     <Validation show={focused === "p2" && dirty.p2}>
                       {!matchOk ? (
                         <div>
-                          <T k="FR_PASSWORD_MISMATCH" />
+                          Entered password must match previous
                         </div>
                       ) : null}
                     </Validation>
@@ -209,7 +207,7 @@ export function RecoverCompleteForm({ code }: { code: string }) {
               className="right"
               disabled={invalid}
               type="submit"
-              value={trs("FR_PASSWORD_CHANGE")}
+              value={"Change Password"}
             />
           </form>
         </div>

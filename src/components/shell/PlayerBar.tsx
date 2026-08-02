@@ -7,7 +7,6 @@
 import { observer } from "mobx-react-lite";
 import Link from "next/link";
 import { channelArtwork, channelLink } from "@/lib/format/filters";
-import { trs } from "@/lib/i18n";
 import { usePlayerOptional } from "@/lib/player/context";
 import { morTooltip } from "@/components/ui/attrs";
 import { FadeInImg } from "@/components/ui/Cover";
@@ -47,7 +46,7 @@ export const PlayerBar = observer(function PlayerBar() {
           </div>
           <div className="cell track-title">
             <span>
-              <span className="darker">{trs("FR_PLAYER_ON_AIR")}:</span>{" "}
+              <span className="darker">{"ON AIR"}:</span>{" "}
               <span>{(store.trackTitle ?? "").toUpperCase()}</span>
             </span>
           </div>
@@ -55,7 +54,7 @@ export const PlayerBar = observer(function PlayerBar() {
             <span className="play-stop hoverable" onClick={() => player.stopChannel()}>
               <i
                 className={store.isPlaying ? "icon-stop2" : "icon-play"}
-                {...morTooltip(trs("FR_PLAYER_PLAY_STOP"))}
+                {...morTooltip("Play / Stop")}
               ></i>
             </span>
           </div>

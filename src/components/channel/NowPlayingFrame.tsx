@@ -4,7 +4,6 @@
 // FR_NOW_PLAYING label and live ICY track title (single-stream.html:87-113).
 
 import { observer } from "mobx-react-lite";
-import { trs } from "@/lib/i18n";
 import { usePlayerOptional } from "@/lib/player/context";
 import { morTooltip } from "@/components/ui/attrs";
 import type { StreamDetail } from "@/lib/schemas/stream";
@@ -36,7 +35,7 @@ export const NowPlayingFrame = observer(function NowPlayingFrame({
             <div>
               <div className="key overflow-hidden">
                 <div className="left">
-                  {player.store.isBuffering ? trs("FR_BUFFERING") : trs("FR_NOW_PLAYING")}
+                  {player.store.isBuffering ? "Buffering..." : "Now playing"}
                 </div>
               </div>
               <div className="value">{(player.store.trackTitle ?? "").toUpperCase()}</div>

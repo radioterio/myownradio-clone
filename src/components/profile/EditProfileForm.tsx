@@ -7,8 +7,6 @@
 import { useEffect, useState } from "react";
 import { updateProfile } from "@/lib/actions/profile";
 import { checkField } from "@/lib/actions/checks";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { useAccount } from "@/components/shell/AccountProvider";
 import { FormStatus, Validation } from "@/components/forms/FormBits";
 import { AvatarChanger } from "./AvatarChanger";
@@ -68,7 +66,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
         setError(result.message);
         return;
       }
-      setStatus(trs("FR_PROFILE_UPDATED"));
+      setStatus("Profile successfully updated");
       account.refreshSelf();
     });
   };
@@ -79,7 +77,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
       <form className="float" name="profile_form" onSubmit={submit} noValidate>
         <h1 className="form-title">
           <i className="icon-mode-edit"></i>
-          <T k="FR_PROFILE_EDIT" filter="uppercase" />
+          EDIT PROFILE
         </h1>
         <FormStatus html={error} />
         <div className="status info" dangerouslySetInnerHTML={{ __html: status }} />
@@ -88,7 +86,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
             <tr>
               <td>
                 <label htmlFor="name">
-                  <T k="FR_USER_NAME" />
+                  Your name:
                 </label>
               </td>
               <td>
@@ -105,7 +103,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
                 />
                 {dirty.name ? (
                   <Validation show={!nameOk}>
-                    <T k="VALIDATOR_USER_NAME_LENGTH" />
+                    User name can not be longer than 32 chars
                   </Validation>
                 ) : null}
               </td>
@@ -113,7 +111,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
             <tr>
               <td>
                 <label htmlFor="country_id">
-                  <T k="FR_COUNTRY" />
+                  Country:
                 </label>
               </td>
               <td>
@@ -135,7 +133,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
             <tr>
               <td>
                 <label htmlFor="permalink">
-                  <T k="FR_PERMALINK" />
+                  Permalink:
                 </label>
               </td>
               <td>
@@ -154,10 +152,10 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
                 {dirty.permalink ? (
                   <>
                     <Validation show={!patternOk}>
-                      <T k="VALIDATOR_PERMALINK_CHARS" />
+                      Permalink must contain only [a-z, 0-9 or "-"] chars
                     </Validation>
                     <Validation show={patternOk && !available}>
-                      <T k="VALIDATOR_PERMALINK_USED" />
+                      This permalink is not available
                     </Validation>
                   </>
                 ) : null}
@@ -180,7 +178,7 @@ export function EditProfileForm({ countries }: { countries: CountryRow[] }) {
         <input
           disabled={invalid}
           type="submit"
-          value={trs("FR_UPDATE")}
+          value={"Update"}
           style={{ float: "right" }}
         />
       </form>

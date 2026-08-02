@@ -9,8 +9,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signUpBegin } from "@/lib/actions/auth";
 import { checkField } from "@/lib/actions/checks";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { FacebookButton, FormStatus, Validation } from "./FormBits";
 
 const EMAIL_PATTERN = /^[\w\S]+@[\w\S]+\.[\w]{2,4}$/;
@@ -59,10 +57,11 @@ export function SignUpBeginForm() {
           <form name="signup_form" onSubmit={submit} noValidate>
             <h1>
               <i className="icon-https"></i>
-              <T k="FR_SIGN_UP" filter="uppercase" />
+              SIGN UP
             </h1>
             <div className="hint top">
-              <T k="FR_SIGN_UP_WELCOME" />
+              To begin registration on <a href="/">Radioterio</a> please enter your email in to the
+              field below:
             </div>
             <FormStatus html={status} />
             <table className="form-table">
@@ -70,7 +69,7 @@ export function SignUpBeginForm() {
                 <tr>
                   <td>
                     <label htmlFor="email">
-                      <T k="FR_EMAIL_DOTS" />
+                      Email:
                     </label>
                   </td>
                   <td>
@@ -88,17 +87,17 @@ export function SignUpBeginForm() {
                     <Validation show={focused && dirty}>
                       {email.length === 0 ? (
                         <div>
-                          <T k="VALIDATOR_EMAIL_EMPTY" />
+                          Email must be filled
                         </div>
                       ) : null}
                       {email.length > 0 && !patternOk ? (
                         <div>
-                          <T k="VALIDATOR_EMAIL_FORMAT" />
+                          Incorrect email format
                         </div>
                       ) : null}
                       {patternOk && !unique ? (
                         <div>
-                          <T k="VALIDATOR_EMAIL_UNAVAILABLE" />
+                          This email address is unavailable
                         </div>
                       ) : null}
                     </Validation>
@@ -109,19 +108,19 @@ export function SignUpBeginForm() {
             <div className="social-login">
               <FacebookButton />
               <span style={{ paddingRight: 4 }}>
-                <T k="FR_OR_SIGN_UP_SOCIAL_DOTS" />
+                or use social network to sign up:
               </span>
             </div>
             <div className="hint bottom">
-              <T k="FR_ALREADY_REGISTERED" />{" "}
+              Already registered?{" "}
               <Link href="/login/">
-                <T k="FR_LOGIN" />
+                Login
               </Link>
             </div>
             <input
               disabled={invalid}
               type="submit"
-              value={trs("FR_SEND_LETTER")}
+              value={"Send a letter"}
               style={{ float: "right" }}
             />
           </form>

@@ -5,7 +5,6 @@
 
 import { useRef } from "react";
 import { uploadAvatar } from "@/lib/actions/profile";
-import { T } from "@/lib/i18n/T";
 import { toast } from "@/lib/toast/toast";
 import { useAccount } from "@/components/shell/AccountProvider";
 import { FadeInImg } from "@/components/ui/Cover";
@@ -35,7 +34,7 @@ export function AvatarChanger() {
         {avatarUrl ? <FadeInImg src={`${avatarUrl}?size=96`} /> : null}
       </div>
       <div className="button" onClick={() => inputRef.current?.click()}>
-        <T k="FR_PROMO_ARTWORK_CHANGE" />
+        Change
       </div>
       <input
         ref={inputRef}

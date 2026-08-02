@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { getUserChannels } from "@/lib/api/endpoints/channels";
-import { htmlEscape } from "@/lib/i18n";
-import { SITE_TITLE } from "@/lib/site";
+import { htmlEscape } from "@/lib/text";
+import { NO_STREAMS_BY_USER, SITE_TITLE } from "@/lib/site";
 import { CatalogPageShell } from "@/components/catalog/CatalogPageShell";
 
 type Params = { params: Promise<{ key: string }> };
@@ -31,15 +31,14 @@ export default async function UserChannelsPage({ params }: Params) {
   // Legacy: failed user resolve navigates home.
   if (!result.ok) redirect("/");
 
-  // Legacy controller sets data.name = user.name || user.login for the title.
-  const initial = { ...result.data, name: displayName(result.data as Record<string, unknown>) };
+  const name = displayName(result.data as Record<string, unknown>);
 
   return (
     <CatalogPageShell
-      initial={initial}
+      initial={result.data}
       loadUrl={`/api/v2/channels/user?key=${encodeURIComponent(decoded)}`}
-      titleSpec={{ kind: "pluralize", key: "FR_CHANNELS_BY_USER_TITLE" }}
-      emptyKey="FR_NO_STREAMS_BY_USER"
+      title={{ kind: "user", name }}
+      emptyHtml={NO_STREAMS_BY_USER}
     />
   );
 }

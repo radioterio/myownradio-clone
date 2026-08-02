@@ -1,19 +1,17 @@
 // Shared shape of the four /static/* confirmation pages.
 import Link from "next/link";
-import { T } from "@/lib/i18n/T";
 
 export function StaticConfirmation({
-  titleKey,
-  titleUppercase = true,
-  hintKey,
+  title,
+  hintHtml,
   linkHref,
-  linkKey,
+  linkText,
 }: {
-  titleKey: string;
-  titleUppercase?: boolean;
-  hintKey: string;
+  title: string;
+  /** May contain HTML (e.g. a link back to the site). */
+  hintHtml: string;
   linkHref: string;
-  linkKey: string;
+  linkText: string;
 }) {
   return (
     <div className="fixed-width">
@@ -21,13 +19,11 @@ export function StaticConfirmation({
         <div className="form-wrap">
           <h1>
             <i className="icon-done"></i>
-            <T k={titleKey} filter={titleUppercase ? "uppercase" : undefined} />
+            {title}
           </h1>
-          <div className="hint top">
-            <T k={hintKey} />
-          </div>
+          <div className="hint top" dangerouslySetInnerHTML={{ __html: hintHtml }} />
           <Link className="right" href={linkHref} type="button">
-            <T k={linkKey} />
+            {linkText}
           </Link>
         </div>
       </div>

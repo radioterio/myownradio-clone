@@ -5,7 +5,6 @@
 // out after `hideAfter` (default 5000ms), click dismisses. Content is HTML.
 
 import { useEffect, useState } from "react";
-import { tr } from "@/lib/i18n";
 
 type ToastItem = { id: number; html: string; hideAfter: number };
 
@@ -21,10 +20,6 @@ export const toast = {
   message(html: string, hideAfter = 5000) {
     items = [...items, { id: nextId++, html, hideAfter }];
     emit();
-  },
-  tr(key: string, args?: unknown, hideAfter = 5000) {
-    const value = tr(key, args);
-    if (typeof value === "string") toast.message(value, hideAfter);
   },
 };
 

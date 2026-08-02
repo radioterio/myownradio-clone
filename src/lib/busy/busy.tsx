@@ -5,7 +5,6 @@
 // from index.tmpl (`.busy-wrap.table > .row > .cell`).
 
 import { useEffect, useState } from "react";
-import { trs } from "@/lib/i18n";
 
 let counter = 0;
 let listeners: Array<(busy: boolean) => void> = [];
@@ -65,7 +64,7 @@ export function BusyOverlay() {
           <br />
           <div
             className="loading"
-            dangerouslySetInnerHTML={{ __html: trs("FR_AJAX_BUSY").toUpperCase() }}
+            dangerouslySetInnerHTML={{ __html: "Working...".toUpperCase() }}
           />
         </div>
       </div>

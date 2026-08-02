@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSearchChannels } from "@/lib/api/endpoints/channels";
-import { htmlEscape } from "@/lib/i18n";
-import { emptyChannelsPage, SITE_TITLE } from "@/lib/site";
+import { htmlEscape } from "@/lib/text";
+import { emptyChannelsPage, NO_STREAMS_CREATE_NEW, SITE_TITLE } from "@/lib/site";
 import { CatalogPageShell } from "@/components/catalog/CatalogPageShell";
 
 type Params = { params: Promise<{ query: string }> };
@@ -22,8 +22,8 @@ export default async function SearchPage({ params }: Params) {
     <CatalogPageShell
       initial={result.ok ? result.data : emptyChannelsPage()}
       loadUrl={`/api/v2/channels/search?query=${encodeURIComponent(decoded)}`}
-      titleSpec={{ kind: "pluralize", key: "FR_CHANNELS_BY_SEARCH_TITLE" }}
-      emptyKey="FR_NO_STREAMS_CREATE_NEW"
+      title={{ kind: "search", query: decoded }}
+      emptyHtml={NO_STREAMS_CREATE_NEW}
     />
   );
 }

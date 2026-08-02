@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getCollection } from "@/lib/api/endpoints/misc";
 import { SITE_TITLE } from "@/lib/site";
-import { T } from "@/lib/i18n/T";
 import { CategoryTiles } from "@/components/catalog/CategoryTiles";
 
 export const metadata: Metadata = { title: `Radio station categories on ${SITE_TITLE}` };
@@ -14,7 +13,7 @@ export default async function CategoriesPage() {
     <div className="fixed-width">
       <div id="page-contents">
         <div className="page-sub-title">
-          <T k="FR_CATEGORIES_TITLE" />
+          Choose category of radio stations
         </div>
         <CategoryTiles categories={categories} />
       </div>

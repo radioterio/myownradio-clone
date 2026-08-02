@@ -7,8 +7,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { submitPromoCode } from "@/lib/actions/profile";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
+import { htmlEscape } from "@/lib/text";
 import { toast } from "@/lib/toast/toast";
 import { useAccount } from "@/components/shell/AccountProvider";
 import { FormStatus, Validation } from "@/components/forms/FormBits";
@@ -31,7 +30,9 @@ export function PromoCodeForm() {
         setError(result.message);
         return;
       }
-      toast.message(trs("FR_PLAN_CHANGED_MESSAGE", [result.data ?? ""]));
+      toast.message(
+        `You have successfully upgraded your current account to <b>${htmlEscape(result.data ?? "")}</b>`,
+      );
       account.refreshSelf();
       router.push("/profile/");
     });
@@ -48,7 +49,7 @@ export function PromoCodeForm() {
           <tr>
             <td>
               <label htmlFor="code">
-                <T k="FR_ENTER_PROMO_CODE" />
+                Enter promo code:
               </label>
             </td>
             <td>
@@ -67,14 +68,14 @@ export function PromoCodeForm() {
               />
               {focused && dirty ? (
                 <Validation show={invalid}>
-                  <T k="FR_PROMO_MUST_BE_FILLED" />
+                  Promo code must be filled
                 </Validation>
               ) : null}
             </td>
           </tr>
         </tbody>
       </table>
-      <input disabled={invalid} type="submit" value={trs("FR_SUBMIT")} style={{ float: "right" }} />
+      <input disabled={invalid} type="submit" value={"Submit"} style={{ float: "right" }} />
     </form>
   );
 }

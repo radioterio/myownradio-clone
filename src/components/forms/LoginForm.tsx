@@ -7,8 +7,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { login } from "@/lib/actions/auth";
-import { trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
+import { htmlEscape } from "@/lib/text";
 import { toast } from "@/lib/toast/toast";
 import { useAccount } from "@/components/shell/AccountProvider";
 import { FacebookButton, FormStatus, Validation } from "./FormBits";
@@ -37,7 +36,9 @@ export function LoginForm() {
         setStatus(result.message);
         return;
       }
-      toast.message(trs("FR_LOGIN_MESSAGE", result.data ?? {}));
+      toast.message(
+        `Welcome, <b>${htmlEscape(result.data?.name)}</b>!<br>You're successfully logged in!`,
+      );
       account.refreshSelf();
       router.push(searchParams.get("go") ?? "/profile/");
       router.refresh();
@@ -51,7 +52,7 @@ export function LoginForm() {
           <form name="login" onSubmit={submit} noValidate>
             <h1>
               <i className="icon-https"></i>
-              <T k="FR_LOGIN" filter="uppercase" />
+              LOGIN
             </h1>
             <FormStatus html={status} />
             <table className="form-table">
@@ -59,7 +60,7 @@ export function LoginForm() {
                 <tr>
                   <td>
                     <label htmlFor="login">
-                      <T k="FR_LOGIN_DOTS" />
+                      Login:
                     </label>
                   </td>
                   <td>
@@ -74,13 +75,13 @@ export function LoginForm() {
                       autoComplete="on"
                     />
                     <Validation show={loginValue.length === 0 && focused === "login"}>
-                      <T k="FR_LOGIN_MUST_BE_FILLED" />
+                      Login must be filled
                     </Validation>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    <label htmlFor="password">{trs("FR_PASSWORD")}:</label>
+                    <label htmlFor="password">{"Password"}:</label>
                   </td>
                   <td>
                     <input
@@ -93,7 +94,7 @@ export function LoginForm() {
                       onBlur={() => setFocused(null)}
                     />
                     <Validation show={password.length === 0 && focused === "password"}>
-                      <T k="FR_PASSWORD_MUST_BE_FILLED" />
+                      Password must be filled
                     </Validation>
                   </td>
                 </tr>
@@ -102,21 +103,21 @@ export function LoginForm() {
             <div className="social-login">
               <FacebookButton />
               <span style={{ paddingRight: 4 }}>
-                <T k="FR_OR_LOGIN_SOCIAL_DOTS" />
+                or use social network to login:
               </span>
             </div>
             <div className="hint bottom">
-              <T k="FR_DONT_HAVE_ACCOUNT" />{" "}
+              Don't have an account yet?{" "}
               <Link href="/signup">
-                <T k="FR_CREATE_IT" />
+                Create it!
               </Link>
               <br />
-              <T k="FR_FORGOT_PASSWORD" />{" "}
+              Forgot your password?{" "}
               <Link href="/recover">
-                <T k="FR_RECOVER_IT" />
+                Recover it!
               </Link>
             </div>
-            <input className="right" disabled={invalid} type="submit" value={trs("FR_ENTER")} />
+            <input className="right" disabled={invalid} type="submit" value={"Enter"} />
           </form>
         </div>
       </div>

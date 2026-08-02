@@ -5,8 +5,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { bytesFilter, humanTime } from "@/lib/format/filters";
-import { tr, trs } from "@/lib/i18n";
-import { T } from "@/lib/i18n/T";
 import { toast } from "@/lib/toast/toast";
 import { uploadTrackFile } from "@/lib/upload";
 import { morTooltip } from "@/components/ui/attrs";
@@ -93,12 +91,12 @@ export function UploadDialog({
   return (
     <div className="uploader">
       <h1>
-        <T k="FR_UPLOAD_WINDOW_TITLE" filter="uppercase" />
+        UPLOAD AUDIO FILES
       </h1>
       {!progress.active ? (
         <div>
           <div className="info-block">
-            <T k="FR_UPLOAD_MESSAGE" />
+            Before upload make sure that your audio file(s):
             <ul className="enumerate">
               <UploadConditions />
             </ul>
@@ -107,15 +105,15 @@ export function UploadDialog({
             <div
               className="upload-frame"
               onClick={browse}
-              {...morTooltip(trs("FR_UPLOAD_BUTTON_HINT"))}
+              {...morTooltip("Click here to select audio files from your computer")}
             >
               <i className="icon-cloud-upload"></i>
-              <T k="FR_UPLOAD_BUTTON_TEXT" />
+              Select files from PC...
             </div>
             {queue.length > 0 ? (
               <div className="selected-files">
                 <h2>
-                  <T k="FR_UPLOAD_SELECTED_COUNT" args={[queue.length]} />
+                  Selected <b>{queue.length}</b> files:
                 </h2>
                 <div className="scroll-y">
                   <ul className="list table">
@@ -137,10 +135,10 @@ export function UploadDialog({
             ) : null}
           </div>
           <div className="stream-selector">
-            <T k="FR_UPLOAD_ADD_TO_STREAM" />
+            Automatically add uploaded tracks to this stream:
             <div className="padding"></div>
             <select name="stream_id" value={target} onChange={(e) => setTarget(e.target.value)}>
-              <option value="" dangerouslySetInnerHTML={{ __html: trs("FR_NONE") }} />
+              <option value="" dangerouslySetInnerHTML={{ __html: "None" }} />
               {account.streams.map((stream) => (
                 <option key={stream.sid} value={String(stream.sid)}>
                   {stream.name}
@@ -151,13 +149,8 @@ export function UploadDialog({
         </div>
       ) : (
         <div className="progress">
-          <T k="FR_UPLOADING_FILE" args={[progress.file]} />
-          {queue.length > 0 ? (
-            <span>
-              {" "}
-              <T k="FR_UPLOADING_LEFT" args={[queue.length]} />
-            </span>
-          ) : null}
+          Uploading <b>{progress.file}</b>...
+          {queue.length > 0 ? <span> (left: {queue.length})</span> : null}
           <div className="progress-bar">
             <div className="progress-cursor" style={{ width: `${progress.percent}%` }}></div>
           </div>
@@ -171,16 +164,16 @@ export function UploadDialog({
       <MorProgress value={timeLeft} max={planData?.time_max ?? 0} />
 
       <div className="buttons">
-        <span className="button" onClick={cancel} {...morTooltip(trs("FR_UPLOAD_CANCEL_HINT"))}>
-          <T k="FR_CANCEL" />
+        <span className="button" onClick={cancel} {...morTooltip("Cancel upload")}>
+          Cancel
         </span>
         {queue.length > 0 && !progress.active ? (
           <span
             className="button"
             onClick={() => runQueue(queue)}
-            {...morTooltip(trs("FR_UPLOAD_START_HINT"))}
+            {...morTooltip("Start upload")}
           >
-            <T k="FR_UPLOAD" />
+            Upload
           </span>
         ) : null}
       </div>
@@ -198,13 +191,19 @@ export function UploadDialog({
   );
 }
 
-// FR_UPLOAD_CONDITION is an array of HTML strings in the catalog.
+// The upload requirements list (HTML — contains <b> emphasis).
+const UPLOAD_CONDITIONS = [
+  "Has not violate any copyright laws.",
+  "Has not exceed <b>100 MB</b>.",
+  "Has good quality with high bitrate (<b>256 kbit/s or greater</b>)",
+  "Is in one of this formats: <b>mp3</b>, <b>flac</b>, <b>ogg</b>, <b>m4a</b>, <b>ape</b>, <b>aac</b>, <b>mod</b>, <b>xm</b>, <b>s3m</b>, <b>stm</b>, <b>it</b>.",
+  "Is not shorter than <b>15 seconds</b> and not longer than <b>240 minutes</b>.",
+];
+
 function UploadConditions() {
-  const conditions = tr("FR_UPLOAD_CONDITION");
-  const list = Array.isArray(conditions) ? (conditions as string[]) : [];
   return (
     <>
-      {list.map((condition, i) => (
+      {UPLOAD_CONDITIONS.map((condition, i) => (
         <li key={i} dangerouslySetInnerHTML={{ __html: condition }} />
       ))}
     </>

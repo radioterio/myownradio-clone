@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { getCategoryChannels } from "@/lib/api/endpoints/channels";
-import { htmlEscape } from "@/lib/i18n";
-import { SITE_TITLE } from "@/lib/site";
+import { htmlEscape } from "@/lib/text";
+import { NO_STREAMS_CREATE_NEW, SITE_TITLE } from "@/lib/site";
 import { CatalogPageShell } from "@/components/catalog/CatalogPageShell";
 
 type Params = { params: Promise<{ id: string }> };
@@ -28,12 +28,16 @@ export default async function CategoryPage({ params }: Params) {
   // Legacy: failed category resolve navigates to /categories/.
   if (!result.ok) redirect("/categories/");
 
+  const category = (result.data as Record<string, unknown>)["category"] as
+    | { category_name?: string }
+    | undefined;
+
   return (
     <CatalogPageShell
       initial={result.data}
       loadUrl={`/api/v2/channels/category?category_name=${encodeURIComponent(decoded)}`}
-      titleSpec={{ kind: "pluralize", key: "FR_CHANNELS_BY_CATEGORY_TITLE", argsFrom: "category" }}
-      emptyKey="FR_NO_STREAMS_CREATE_NEW"
+      title={{ kind: "category", name: category?.category_name ?? "" }}
+      emptyHtml={NO_STREAMS_CREATE_NEW}
     />
   );
 }
