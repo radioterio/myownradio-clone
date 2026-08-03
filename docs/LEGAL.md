@@ -54,7 +54,7 @@ enforced in code — checklist item 3.)
 | 2 | Notice-and-takedown flow (+ designated DMCA agent if serving US users) | **Draft** — [COPYRIGHT_POLICY.md](COPYRIGHT_POLICY.md); agent registration pending jurisdiction decision |
 | 3 | Enforce `can_be_shared` for all public listing/promotion | Not built |
 | 4 | Popular page launch, gated on 1–3 | Blocked by 1–3 |
-| 5 | Jurisdiction decision: operating entity, target markets | **Open — needs Roman.** Determines which regime applies (US DMCA §512 / EU DSA & Art. 17 DSM / Ukraine 2023 copyright law) and which collecting societies matter |
+| 5 | Jurisdiction decision: operating entity, target markets | **Working default (2026-08-03):** individual operator, no entity, jurisdiction = operator's country of residence; no market deliberately targeted. Good enough while the service is un-promoted. **Revisit — with counsel, and consider forming an entity as a liability shield — before public promotion or monetization** |
 | 6 | Performance licenses + counsel review before public/monetized launch | Deferred (Diego + outside counsel) |
 
 ## Standing rules
