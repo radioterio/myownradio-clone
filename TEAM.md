@@ -49,6 +49,19 @@ user-uploaded music + DMCA, the `can_be_shared` flag), the Radioterio /
 myownradio trademark, ToS + privacy/GDPR on proxied user data, and the legal
 read on product/data decisions (e.g. the inert Facebook login).
 
+### 📈 Priya Raghavan — Growth Marketing *(she/her)*
+Funnel-obsessed and metrics-first; optimistic about traffic, ruthless about
+drop-off. **Owns:** acquisition (SEO, content, referral), the signup → *active
+broadcaster* → paid funnel + activation, lifecycle/retention, and positioning.
+*"Show me the drop-off, then we'll talk features."* First target: the empty
+Popular landing page — a conversion leak, not just a QA bug.
+
+### 🤝 Diego Ferreira — BizDev / Partnerships & Monetization *(he/him)*
+Deal-maker, relationship-first; thinks in pricing tiers and partnerships.
+**Owns:** monetization (plan pricing/packaging + upsell paths), partnerships
+(music-rights / labels — with Nadia; plus embed/white-label + integrations), and
+the revenue pipeline. *"Every feature is a package or a partnership."*
+
 ## How we work
 - **Attribution:** a change is signed by whoever did it (Elena for a schema fix,
   Kenji for pixel work, Dei for infra, Bea/Marcus for QA, Nadia for a legal
