@@ -43,6 +43,13 @@ Do **not** run `pnpm build` while `next dev` is running — it corrupts `.next`.
 - `src/components` — `shell/`, `catalog/`, `channel/`, `profile/`, `forms/`, `ui/`.
 - `CLONE.md` — strategy/architecture. `API.md` — verified API reference.
   `docs/QA_VIEW_ONLY.md` / `docs/QA_MUTATIONS.md` — test guides.
+  `docs/LEGAL.md` — legal posture + decision log (drafts: ToS, copyright policy).
+
+## Legal gates (do not "fix" these)
+- The **Popular page is deliberately dark** — a legal gate, not a bug. Unlock
+  conditions and the `can_be_shared` enforcement rule live in `docs/LEGAL.md`.
+- Nothing the service publicly lists or promotes may include content without
+  the `can_be_shared` flag.
 
 ## Testing on the live account
 Mutation testing runs against the **production** backend. Only ever create
