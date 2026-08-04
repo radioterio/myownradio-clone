@@ -1,4 +1,5 @@
 # The team
+<img width="1040" height="585" alt="image" src="https://github.com/user-attachments/assets/23a1f948-0c68-4659-838c-5f0b800af2ce" />
 
 We work as a small cross-functional team. Each task is done **on behalf of the
 member who owns it**, in their voice/lens; bigger calls get a short "meeting"
